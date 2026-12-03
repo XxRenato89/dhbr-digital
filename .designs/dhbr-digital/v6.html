@@ -1,0 +1,1328 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DHBR Digital: Kits de Presencia Digital</title>
+  <meta name="description" content="Kits de Presencia Digital de DHBR Digital: redes sociales, Google Maps, WhatsApp Business, web profesional y tienda online en pago único." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <script type="application/json" id="forja-tweaks">[
+    { "label": "Color dorado", "var": "--color-accent", "type": "color", "value": "#e5b54f" },
+    { "label": "Radio de tarjetas", "var": "--radius-card", "type": "range", "min": 10, "max": 28, "unit": "px", "value": "20px" },
+    { "label": "Espacio entre secciones", "var": "--section-gap", "type": "range", "min": 64, "max": 136, "unit": "px", "value": "96px" },
+    { "label": "Intensidad de destellos", "attr": "data-glow", "var": "data-glow", "type": "select", "options": ["suave", "intenso", "apagado"], "value": "intenso" }
+  ]</script>
+  <style>
+/* Hallmark · shape: Dark Bento Showcase · genre: atmospheric · theme: Kiln (deal 2/3, seed dhbr-pinterest-ref-v6·70e1q6·2026-11-24·r0) · job: hire · draw: 70e1q6
+ * hero: Centered Stage + UI Dashboard · nav: floating gold-rim capsule · footer: 4-col social + bottom radial glow + watermark · imagery: product UI + Wikimedia portfolio photos · signature: obsidian starfield, dome spotlights and metallic gold kit card · kiln: ember-gold
+ * axes: dark/geometric-sans/warm · posture: full-palette · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · weakest: R5, real Lucide-style icons, real Wikimedia photography in portfolio and structured social footer */
+@import url("./tokens.css");
+@import url("./base.css");
+
+:root {
+  color-scheme: dark;
+  --color-paper: oklch(9.5% 0.006 260);
+  --color-paper-2: oklch(14% 0.009 260);
+  --color-paper-3: oklch(18.5% 0.011 260);
+  --color-ink: oklch(95.5% 0.005 260);
+  --color-ink-2: oklch(76% 0.012 260);
+  --color-muted: oklch(61% 0.013 260);
+  --color-rule: oklch(96% 0.008 260 / 0.11);
+  --color-rule-gold: oklch(78% 0.145 80 / 0.28);
+  --color-accent: oklch(78% 0.145 80);
+  --color-accent-ink: oklch(12% 0.010 260);
+  --color-gold-top: oklch(81% 0.145 82);
+  --color-gold-bottom: oklch(54% 0.125 74);
+  --color-glow-soft: oklch(78% 0.145 80 / 0.14);
+  --color-glow-mid: oklch(78% 0.145 80 / 0.24);
+  --color-glow-strong: oklch(78% 0.145 80 / 0.34);
+  --color-glow-subtle: oklch(78% 0.145 80 / 0.08);
+  --color-rule-dark: oklch(12% 0.010 260 / 0.22);
+  --color-watermark: oklch(95% 0.006 260 / 0.045);
+  --color-glass: oklch(13% 0.010 260 / 0.78);
+  --color-scrim: oklch(9.5% 0.006 260 / 0.94);
+  --color-shadow-deep: oklch(3.5% 0.005 260 / 0.72);
+  --color-focus: oklch(84% 0.130 85);
+  --color-band: oklch(8.5% 0.005 260);
+  --color-band-ink: oklch(95.5% 0.005 260);
+  --palette-base: var(--color-paper);
+  --palette-surface: var(--color-paper-2);
+  --palette-container: var(--color-paper-3);
+  --palette-highlight: var(--color-ink);
+  --palette-primary: var(--color-accent);
+  --palette-detail: var(--color-accent);
+  --palette-accent: var(--color-ink-2);
+  --font-display: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-outlier: "Geist Mono", ui-monospace, monospace;
+  --radius-card: 20px;
+  --section-gap: 96px;
+  --tracking-display: -0.01em;
+}
+
+html, body { overflow-x: clip; }
+[hidden] { display: none !important; }
+button:disabled, input:disabled, select:disabled, textarea:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.nav-capsule {
+  background: var(--color-glass);
+  border: 1px solid var(--color-rule);
+  box-shadow: inset 0 1px 0 0 var(--color-rule-gold);
+}
+
+.hero-atmosphere {
+  background:
+    radial-gradient(ellipse 68% 50% at 50% 0%, var(--color-glow-mid), transparent 70%),
+    linear-gradient(122deg, transparent 30%, var(--color-glow-subtle) 48%, transparent 64%),
+    linear-gradient(238deg, transparent 30%, var(--color-glow-subtle) 48%, transparent 64%);
+}
+html[data-glow="suave"] .hero-atmosphere {
+  background: radial-gradient(ellipse 65% 48% at 50% 0%, var(--color-glow-soft), transparent 70%);
+}
+html[data-glow="apagado"] .hero-atmosphere {
+  background: none;
+}
+
+.hero-stars {
+  background-image:
+    radial-gradient(1.5px 1.5px at 14% 22%, var(--color-accent), transparent),
+    radial-gradient(1px 1px at 26% 14%, var(--color-ink), transparent),
+    radial-gradient(1.5px 1.5px at 38% 28%, var(--color-accent), transparent),
+    radial-gradient(1px 1px at 62% 18%, var(--color-ink), transparent),
+    radial-gradient(1.5px 1.5px at 74% 26%, var(--color-accent), transparent),
+    radial-gradient(1px 1px at 86% 16%, var(--color-ink), transparent),
+    radial-gradient(1px 1px at 20% 42%, var(--color-accent), transparent),
+    radial-gradient(1.5px 1.5px at 81% 39%, var(--color-accent), transparent);
+  opacity: 0.55;
+  animation: starPulse 6s ease-in-out infinite alternate;
+}
+html[data-glow="apagado"] .hero-stars { opacity: 0; }
+@keyframes starPulse {
+  from { opacity: 0.35; }
+  to { opacity: 0.7; }
+}
+
+.section-dome {
+  background: radial-gradient(ellipse 42% 90% at 50% 0%, var(--color-glow-mid), transparent 72%);
+}
+html[data-glow="suave"] .section-dome {
+  background: radial-gradient(ellipse 40% 85% at 50% 0%, var(--color-glow-soft), transparent 72%);
+}
+html[data-glow="apagado"] .section-dome {
+  background: none;
+}
+
+.dome-line {
+  background: linear-gradient(90deg, transparent, var(--color-accent), transparent);
+  box-shadow: 0 0 18px 2px var(--color-glow-mid);
+}
+
+.mockup-halo {
+  box-shadow: 0 -18px 72px -18px var(--color-glow-mid), 0 24px 64px var(--color-shadow-deep);
+}
+
+.mockup-fade {
+  background: linear-gradient(180deg, transparent 58%, var(--color-paper) 98%);
+}
+
+.bento-card {
+  background: linear-gradient(180deg, var(--color-paper-2), var(--color-paper));
+  border-color: var(--color-rule);
+}
+
+.bento-visual {
+  background: radial-gradient(ellipse 75% 65% at 50% 15%, var(--color-glow-subtle), var(--color-paper) 75%);
+  border-color: var(--color-rule);
+}
+
+.step-stage {
+  background: radial-gradient(circle at 50% 50%, var(--color-glow-mid), var(--color-paper-2) 68%);
+}
+
+.kit-featured {
+  background: linear-gradient(180deg, var(--color-gold-top) 0%, var(--color-gold-bottom) 100%);
+  box-shadow: 0 20px 60px -18px var(--color-glow-strong);
+}
+
+.kit-dark {
+  background: linear-gradient(180deg, var(--color-paper-2) 0%, var(--color-paper) 100%);
+}
+
+.portfolio-card {
+  background: radial-gradient(circle at 85% 12%, var(--color-glow-mid), var(--color-paper-2) 52%);
+}
+
+.glow-bottom {
+  background: radial-gradient(ellipse 72% 65% at 50% 100%, var(--color-glow-mid), transparent 70%);
+}
+html[data-glow="apagado"] .glow-bottom {
+  background: none;
+}
+
+.social-pill {
+  background: var(--color-paper-2);
+  border-color: var(--color-rule);
+  color: var(--color-ink-2);
+  transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+.social-pill:hover {
+  border-color: var(--color-rule-gold);
+  color: var(--color-accent);
+  transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
+  </style>
+</head>
+<body class="min-h-dvh antialiased" style="background: var(--color-paper); color: var(--color-ink); font-family: var(--font-body);">
+
+  <!-- Navbar flotante tipo cápsula con destello dorado superior -->
+  <header class="sticky top-0 z-40 w-full pt-4 px-4 sm:px-8">
+    <div class="nav-capsule max-w-5xl mx-auto rounded-2xl px-4 sm:px-6 h-16 flex items-center justify-between gap-4 backdrop-blur-md">
+      <a href="#inicio" class="flex items-center gap-2.5 no-underline shrink-0 pr-2">
+        <span data-slot="brand-logo" data-label="Logo DHBR Digital" class="w-8 h-8 rounded-lg flex items-center justify-center border shrink-0" style="background: var(--color-paper-3); border-color: var(--color-rule-gold); color: var(--color-accent);">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+            <path d="M2 17l10 5 10-5"/>
+            <path d="M2 12l10 5 10-5"/>
+          </svg>
+        </span>
+        <span class="text-sm sm:text-base font-semibold whitespace-nowrap" style="font-family: var(--font-display); color: var(--color-ink);">DHBR Digital</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm" aria-label="Navegación principal">
+        <a href="#beneficios" class="no-underline transition-opacity hover:opacity-80 whitespace-nowrap" style="color: var(--color-ink-2);">Beneficios</a>
+        <a href="#proceso" class="no-underline transition-opacity hover:opacity-80 whitespace-nowrap" style="color: var(--color-ink-2);">Proceso</a>
+        <a href="#kits" class="no-underline transition-opacity hover:opacity-80 whitespace-nowrap" style="color: var(--color-ink-2);">Kits</a>
+        <a href="#portafolio" class="no-underline transition-opacity hover:opacity-80 whitespace-nowrap" style="color: var(--color-ink-2);">Portafolio</a>
+        <a href="#preguntas" class="no-underline transition-opacity hover:opacity-80 whitespace-nowrap" style="color: var(--color-ink-2);">Preguntas</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <a href="#kits" class="hidden sm:inline-flex items-center justify-center gap-1.5 min-h-[38px] px-4 rounded-xl text-sm font-medium no-underline whitespace-nowrap transition-transform duration-200 active:scale-[0.98]" style="background: linear-gradient(180deg, var(--color-gold-top), var(--color-gold-bottom)); color: var(--color-accent-ink);">
+          <span>Ver Kits</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+        <button id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menú" class="md:hidden w-10 h-10 rounded-xl border flex items-center justify-center" style="background: var(--color-paper-2); border-color: var(--color-rule); color: var(--color-ink);">
+          <svg id="icon-open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg>
+          <svg id="icon-close" hidden width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6l-12 12" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" hidden class="md:hidden max-w-5xl mx-auto mt-2 rounded-2xl border p-3 flex flex-col gap-1 backdrop-blur-md" style="background: var(--color-glass); border-color: var(--color-rule);">
+      <a href="#beneficios" class="py-2.5 px-3 rounded-lg text-sm no-underline" style="color: var(--color-ink);">Beneficios</a>
+      <a href="#proceso" class="py-2.5 px-3 rounded-lg text-sm no-underline" style="color: var(--color-ink);">Proceso</a>
+      <a href="#kits" class="py-2.5 px-3 rounded-lg text-sm no-underline" style="color: var(--color-ink);">Kits de Presencia</a>
+      <a href="#portafolio" class="py-2.5 px-3 rounded-lg text-sm no-underline" style="color: var(--color-ink);">Portafolio</a>
+      <a href="#preguntas" class="py-2.5 px-3 rounded-lg text-sm no-underline" style="color: var(--color-ink);">Preguntas</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero con haces de luz, estrellitas y mockup de interfaz real -->
+    <section id="inicio" class="hero-atmosphere relative w-full pt-12 sm:pt-16 pb-10 overflow-hidden">
+      <div aria-hidden="true" class="hero-stars absolute inset-0 pointer-events-none"></div>
+
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-16 relative z-10">
+        <div class="max-w-4xl mx-auto text-center flex flex-col items-center">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium mb-6" style="background: linear-gradient(180deg, var(--color-gold-top), var(--color-gold-bottom)); color: var(--color-accent-ink); box-shadow: 0 0 24px var(--color-glow-mid);">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.6 6.4L21 9.3l-4.8 4.4 1.3 6.5L12 17l-5.5 3.2 1.3-6.5L3 9.3l6.4-.9L12 2z"/></svg>
+            Presencia digital llave en mano
+          </span>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-[62px] font-medium leading-[1.08] pb-5" style="font-family: var(--font-display); letter-spacing: var(--tracking-display); color: var(--color-ink); overflow-wrap: break-word; min-width: 0;">
+            Tu negocio visible
+            <span class="block pt-1" style="color: var(--color-accent);">en todo tu ecosistema.</span>
+          </h1>
+
+          <p class="text-base sm:text-lg leading-relaxed max-w-xl pb-7" style="color: var(--color-ink-2);">
+            Web profesional, Google Maps, redes y WhatsApp Business en un solo pago.
+          </p>
+
+          <div class="pb-12">
+            <a href="#kits" class="inline-flex items-center justify-center gap-2 min-h-[46px] px-7 rounded-xl text-sm font-medium no-underline border transition-transform duration-200 active:scale-[0.98]" style="background: var(--color-paper-2); border-color: var(--color-rule-gold); color: var(--color-ink); box-shadow: 0 0 28px -6px var(--color-glow-mid);">
+              <span>Explorar los 4 Kits</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Mockup de Dashboard con halo dorado superior e íconos reales -->
+        <div class="mockup-halo relative max-w-5xl mx-auto border overflow-hidden" style="background: var(--color-paper-2); border-color: var(--color-rule); border-radius: var(--radius-card);">
+          <div class="grid grid-cols-1 lg:grid-cols-12 min-h-[340px]">
+            <!-- Sidebar interno del panel -->
+            <aside class="lg:col-span-3 border-b lg:border-b-0 lg:border-r p-4 sm:p-5 flex flex-col justify-between gap-5" style="background: var(--color-paper); border-color: var(--color-rule);">
+              <div>
+                <div class="flex items-center gap-2 pb-4 border-b" style="border-color: var(--color-rule);">
+                  <span class="w-6 h-6 rounded-md flex items-center justify-center" style="background: var(--color-paper-3); color: var(--color-accent);">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                  </span>
+                  <span class="text-sm font-medium" style="color: var(--color-ink);">Panel DHBR</span>
+                </div>
+                <div class="pt-4 flex flex-col gap-1.5 text-xs">
+                  <div class="px-3 py-2 rounded-lg font-medium flex items-center justify-between" style="background: var(--color-paper-3); color: var(--color-accent);">
+                    <span class="flex items-center gap-2">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+                      Ecosistema
+                    </span>
+                    <span>Activo</span>
+                  </div>
+                  <div class="px-3 py-2 rounded-lg flex items-center gap-2" style="color: var(--color-ink-2);">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                    <span>Sitio Web y SSL</span>
+                  </div>
+                  <div class="px-3 py-2 rounded-lg flex items-center gap-2" style="color: var(--color-ink-2);">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                    <span>Google Maps</span>
+                  </div>
+                  <div class="px-3 py-2 rounded-lg flex items-center gap-2" style="color: var(--color-ink-2);">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                    <span>WhatsApp Business</span>
+                  </div>
+                  <div class="px-3 py-2 rounded-lg flex items-center gap-2" style="color: var(--color-ink-2);">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+                    <span>Redes Sociales</span>
+                  </div>
+                </div>
+              </div>
+              <div class="px-3 py-2.5 rounded-lg border text-xs flex items-center gap-2" style="background: var(--color-paper-2); border-color: var(--color-rule); color: var(--color-muted);">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color: var(--color-accent);" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                <span>Todo entregado a tu nombre</span>
+              </div>
+            </aside>
+
+            <!-- Contenido principal del dashboard -->
+            <div class="lg:col-span-9 p-4 sm:p-6 flex flex-col gap-4">
+              <div class="flex flex-wrap items-center justify-between gap-3 pb-2 border-b" style="border-color: var(--color-rule);">
+                <p class="text-sm font-medium" style="color: var(--color-ink);">Canales conectados de tu negocio</p>
+                <span class="px-3 py-1 rounded-full text-xs font-medium border" style="background: var(--color-paper-3); border-color: var(--color-rule-gold); color: var(--color-accent);">Pago único en CLP</span>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+                <!-- Tarjeta central con curva de flujo dorada -->
+                <div class="md:col-span-7 rounded-xl border p-4 flex flex-col justify-between" style="background: var(--color-paper); border-color: var(--color-rule);">
+                  <div class="flex items-center justify-between pb-3">
+                    <div>
+                      <p class="text-sm font-medium" style="color: var(--color-ink);">Flujo directo hacia WhatsApp</p>
+                      <p class="text-xs pt-0.5" style="color: var(--color-muted);">Cada perfil dirige visitas a tu contacto</p>
+                    </div>
+                    <span class="w-8 h-8 rounded-lg flex items-center justify-center" style="background: var(--color-paper-3); color: var(--color-accent);">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>
+                    </span>
+                  </div>
+                  <svg viewBox="0 0 360 110" class="w-full h-28" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="heroCurveFill" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="oklch(78% 0.145 80)" stop-opacity="0.35"/>
+                        <stop offset="100%" stop-color="oklch(78% 0.145 80)" stop-opacity="0"/>
+                      </linearGradient>
+                    </defs>
+                    <path d="M0 92 C55 88, 95 62, 145 66 C195 70, 235 34, 290 36 C322 37, 342 20, 360 14 L360 110 L0 110 Z" fill="url(#heroCurveFill)"/>
+                    <path d="M0 92 C55 88, 95 62, 145 66 C195 70, 235 34, 290 36 C322 37, 342 20, 360 14" fill="none" stroke="oklch(78% 0.145 80)" stroke-width="2.2"/>
+                    <circle cx="145" cy="66" r="4" fill="oklch(78% 0.145 80)"/>
+                    <circle cx="290" cy="36" r="4" fill="oklch(78% 0.145 80)"/>
+                  </svg>
+                </div>
+
+                <!-- Lista lateral de canales con íconos reales -->
+                <div class="md:col-span-5 flex flex-col gap-2.5">
+                  <div class="rounded-xl border p-3.5 flex items-center justify-between gap-2" style="background: var(--color-paper); border-color: var(--color-rule);">
+                    <span class="flex items-center gap-2.5 text-xs font-medium" style="color: var(--color-ink);">
+                      <span class="w-7 h-7 rounded-lg flex items-center justify-center shrink-0" style="background: var(--color-paper-3); color: var(--color-accent);">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                      </span>
+                      Google Perfil
+                    </span>
+                    <span class="text-xs" style="color: var(--color-accent);">Ubicación activa</span>
+                  </div>
+                  <div class="rounded-xl border p-3.5 flex items-center justify-between gap-2" style="background: var(--color-paper); border-color: var(--color-rule);">
+                    <span class="flex items-center gap-2.5 text-xs font-medium" style="color: var(--color-ink);">
+                      <span class="w-7 h-7 rounded-lg flex items-center justify-center shrink-0" style="background: var(--color-paper-3); color: var(--color-ink-2);">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>
+                      </span>
+                      Web Profesional
+                    </span>
+                    <span class="text-xs" style="color: var(--color-ink-2);">Adaptada a móvil</span>
+                  </div>
+                  <div class="rounded-xl border p-3.5 flex items-center justify-between gap-2" style="background: var(--color-paper); border-color: var(--color-rule);">
+                    <span class="flex items-center gap-2.5 text-xs font-medium" style="color: var(--color-ink);">
+                      <span class="w-7 h-7 rounded-lg flex items-center justify-center shrink-0" style="background: var(--color-paper-3); color: var(--color-ink-2);">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+                      </span>
+                      Kit Gráfico
+                    </span>
+                    <span class="text-xs" style="color: var(--color-ink-2);">Plantillas editables</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div aria-hidden="true" class="mockup-fade absolute inset-x-0 bottom-0 h-20 pointer-events-none"></div>
+        </div>
+
+        <!-- Franja de garantías con laureles -->
+        <div class="max-w-3xl mx-auto pt-12 pb-4 text-center">
+          <p class="text-xs pb-6" style="color: var(--color-muted);">Configuración completa para emprendedores y negocios en Chile</p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 items-center">
+            <div class="flex items-center justify-center gap-2 text-xs font-medium" style="color: var(--color-ink-2);">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" style="color: var(--color-accent);" aria-hidden="true"><path d="M7 20c-3-3-4-7-3-11 2 1 3 3 4 5M17 20c3-3 4-7 3-11-2 1-3 3-4 5"/></svg>
+              <span>Pago único sin mensualidades</span>
+            </div>
+            <div class="flex items-center justify-center gap-2 text-xs font-medium" style="color: var(--color-ink-2);">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" style="color: var(--color-accent);" aria-hidden="true"><path d="M7 20c-3-3-4-7-3-11 2 1 3 3 4 5M17 20c3-3 4-7 3-11-2 1-3 3-4 5"/></svg>
+              <span>Entrega llave en mano</span>
+            </div>
+            <div class="flex items-center justify-center gap-2 text-xs font-medium" style="color: var(--color-ink-2);">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" style="color: var(--color-accent);" aria-hidden="true"><path d="M7 20c-3-3-4-7-3-11 2 1 3 3 4 5M17 20c3-3 4-7 3-11-2 1-3 3-4 5"/></svg>
+              <span>Soporte directo WhatsApp</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección Bento 2-2-1 con cúpula de luz dorada e íconos reales -->
+    <section id="beneficios" class="w-full py-[var(--section-gap)]">
+      <div class="section-dome max-w-3xl mx-auto pt-10 pb-12 px-4 text-center flex flex-col items-center">
+        <span aria-hidden="true" class="dome-line w-20 h-[2px] rounded-full mb-7"></span>
+        <h2 class="text-3xl sm:text-4xl lg:text-[48px] font-medium leading-[1.1]" style="font-family: var(--font-display); letter-spacing: var(--tracking-display); color: var(--color-ink);">
+          Presencia ordenada,
+          <span class="block">sin improvisar</span>
+        </h2>
+      </div>
+
+      <div class="max-w-[1200px] mx-auto px-4 sm:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- Bento 1: Nodos conectados con íconos reales de canales -->
+          <article class="bento-card border p-6 flex flex-col justify-between gap-5" style="border-radius: var(--radius-card);">
+            <div class="bento-visual rounded-xl border h-44 relative flex items-center justify-center p-4 overflow-hidden">
+              <svg viewBox="0 0 280 140" class="w-full h-full max-w-[300px]" aria-hidden="true">
+                <line x1="58" y1="34" x2="140" y2="70" stroke="oklch(78% 0.145 80 / 0.35)" stroke-width="1.5"/>
+                <line x1="222" y1="34" x2="140" y2="70" stroke="oklch(78% 0.145 80 / 0.35)" stroke-width="1.5"/>
+                <line x1="58" y1="106" x2="140" y2="70" stroke="oklch(78% 0.145 80 / 0.35)" stroke-width="1.5"/>
+                <line x1="222" y1="106" x2="140" y2="70" stroke="oklch(78% 0.145 80 / 0.35)" stroke-width="1.5"/>
+                <!-- Nodo Arriba Izq: Instagram -->
+                <rect x="34" y="16" width="44" height="34" rx="9" fill="oklch(16% 0.01 260)" stroke="oklch(96% 0.008 260 / 0.18)"/>
+                <rect x="49" y="26" width="14" height="14" rx="4" fill="none" stroke="oklch(82% 0.02 260)" stroke-width="1.4"/>
+                <circle cx="56" cy="33" r="3" fill="none" stroke="oklch(82% 0.02 260)" stroke-width="1.4"/>
+                <!-- Nodo Arriba Der: Google Maps -->
+                <rect x="202" y="16" width="44" height="34" rx="9" fill="oklch(16% 0.01 260)" stroke="oklch(96% 0.008 260 / 0.18)"/>
+                <path d="M224 25a5 5 0 0 1 5 5c0 3.5-5 8-5 8s-5-4.5-5-8a5 5 0 0 1 5-5z" fill="none" stroke="oklch(82% 0.02 260)" stroke-width="1.4"/>
+                <circle cx="224" cy="30" r="1.6" fill="oklch(78% 0.145 80)"/>
+                <!-- Nodo Abajo Izq: Web -->
+                <rect x="34" y="90" width="44" height="34" rx="9" fill="oklch(16% 0.01 260)" stroke="oklch(96% 0.008 260 / 0.18)"/>
+                <circle cx="56" cy="107" r="7" fill="none" stroke="oklch(82% 0.02 260)" stroke-width="1.4"/>
+                <path d="M49 107h14M56 100c2.2 2 2.2 12 0 14M56 100c-2.2 2-2.2 12 0 14" fill="none" stroke="oklch(82% 0.02 260)" stroke-width="1.2"/>
+                <!-- Nodo Abajo Der: Facebook / Social -->
+                <rect x="202" y="90" width="44" height="34" rx="9" fill="oklch(16% 0.01 260)" stroke="oklch(96% 0.008 260 / 0.18)"/>
+                <path d="M226 101h-2a2 2 0 0 0-2 2v11M220 107h5" fill="none" stroke="oklch(82% 0.02 260)" stroke-width="1.5" stroke-linecap="round"/>
+                <!-- Nodo Central: WhatsApp Hub -->
+                <rect x="114" y="44" width="52" height="52" rx="14" fill="oklch(78% 0.145 80 / 0.18)" stroke="oklch(78% 0.145 80)" stroke-width="1.6"/>
+                <path d="M140 59a10 10 0 0 0-8.6 15.1L130 80l6.1-1.6A10 10 0 1 0 140 59z" fill="none" stroke="oklch(88% 0.12 82)" stroke-width="1.7" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-lg font-medium pb-1.5" style="color: var(--color-ink);">Canales enlazados</h3>
+              <p class="text-sm leading-relaxed" style="color: var(--color-ink-2);">Redes sociales, Google Maps y web apuntando al mismo WhatsApp.</p>
+            </div>
+          </article>
+
+          <!-- Bento 2: Barra de avance y seguridad -->
+          <article class="bento-card border p-6 flex flex-col justify-between gap-5" style="border-radius: var(--radius-card);">
+            <div class="bento-visual rounded-xl border h-44 flex items-center justify-center p-5">
+              <div class="w-full flex items-center gap-4">
+                <div class="w-12 h-12 rounded-xl border flex items-center justify-center shrink-0" style="background: var(--color-paper-2); border-color: var(--color-rule-gold); color: var(--color-accent);">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+                <div class="flex-1 h-2.5 rounded-full overflow-hidden" style="background: var(--color-paper-3);">
+                  <div class="h-full w-3/4 rounded-full" style="background: linear-gradient(90deg, var(--color-gold-bottom), var(--color-gold-top)); box-shadow: 0 0 16px var(--color-glow-mid);"></div>
+                </div>
+                <div class="w-12 h-12 rounded-xl border flex items-center justify-center shrink-0" style="background: var(--color-paper-2); border-color: var(--color-rule); color: var(--color-ink-2);">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3l7 3v6c0 5-3.5 8-7 9-3.5-1-7-4-7-9V6l7-3z"/><path d="m9 12 2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+              </div>
+            </div>
+            <div>
+              <h3 class="text-lg font-medium pb-1.5" style="color: var(--color-ink);">Web rápida y con SSL</h3>
+              <p class="text-sm leading-relaxed" style="color: var(--color-ink-2);">Diseño adaptado a celular para que cargue bien y transmita confianza.</p>
+            </div>
+          </article>
+
+          <!-- Bento 3: Ondas doradas + pin de mapa -->
+          <article class="bento-card border p-6 flex flex-col justify-between gap-5" style="border-radius: var(--radius-card);">
+            <div class="bento-visual rounded-xl border h-44 relative flex items-end justify-center overflow-hidden pt-6">
+              <span class="absolute top-4 right-4 w-8 h-8 rounded-lg border flex items-center justify-center" style="background: var(--color-paper-2); border-color: var(--color-rule-gold); color: var(--color-accent);">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              </span>
+              <svg viewBox="0 0 320 120" class="w-full h-32" aria-hidden="true">
+                <defs>
+                  <linearGradient id="waveFill" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="oklch(78% 0.145 80)" stop-opacity="0.32"/>
+                    <stop offset="100%" stop-color="oklch(78% 0.145 80)" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <path d="M0 90 Q40 40 80 78 T160 66 T240 44 T320 62 L320 120 L0 120 Z" fill="url(#waveFill)"/>
+                <path d="M0 90 Q40 40 80 78 T160 66 T240 44 T320 62" fill="none" stroke="oklch(78% 0.145 80)" stroke-width="2"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-lg font-medium pb-1.5" style="color: var(--color-ink);">Visible en Google Maps</h3>
+              <p class="text-sm leading-relaxed" style="color: var(--color-ink-2);">Ficha comercial optimizada con dirección, horarios y enlace directo.</p>
+            </div>
+          </article>
+
+          <!-- Bento 4: Pulso dorado + ícono catálogo -->
+          <article class="bento-card border p-6 flex flex-col justify-between gap-5" style="border-radius: var(--radius-card);">
+            <div class="bento-visual rounded-xl border h-44 relative flex items-center justify-center p-4">
+              <span class="absolute top-4 right-4 w-8 h-8 rounded-lg border flex items-center justify-center" style="background: var(--color-paper-2); border-color: var(--color-rule-gold); color: var(--color-accent);">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              </span>
+              <svg viewBox="0 0 320 120" class="w-full h-32" aria-hidden="true">
+                <path d="M10 85 L70 85 L105 40 L140 92 L175 28 L210 78 L250 58 L310 58" fill="none" stroke="oklch(78% 0.145 80)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="175" cy="28" r="5" fill="oklch(78% 0.145 80)"/>
+                <circle cx="105" cy="40" r="4" fill="oklch(95% 0.005 260 / 0.7)"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-lg font-medium pb-1.5" style="color: var(--color-ink);">Catálogo y respuestas</h3>
+              <p class="text-sm leading-relaxed" style="color: var(--color-ink-2);">WhatsApp Business configurado con mensaje inicial y productos.</p>
+            </div>
+          </article>
+
+          <!-- Bento 5 (Ancha): Timeline tipo Gantt con íconos reales -->
+          <article class="bento-card md:col-span-2 border p-6 flex flex-col justify-between gap-6" style="border-radius: var(--radius-card);">
+            <div class="bento-visual rounded-xl border p-4 sm:p-5 overflow-hidden">
+              <div class="grid grid-cols-5 gap-2 text-center text-xs pb-3 border-b" style="border-color: var(--color-rule); color: var(--color-muted);">
+                <span>Día 1</span>
+                <span>Día 3</span>
+                <span class="px-2 py-0.5 rounded-full font-medium mx-auto" style="background: var(--color-accent); color: var(--color-accent-ink);">Día 5</span>
+                <span>Día 7</span>
+                <span>Entrega</span>
+              </div>
+              <div class="pt-4 grid grid-cols-5 gap-2 text-xs">
+                <div class="col-span-2 px-3 py-2 rounded-lg border flex items-center gap-2" style="background: var(--color-paper-2); border-color: var(--color-rule); color: var(--color-ink-2);">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--color-accent);" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                  <span>Marca y diagnóstico</span>
+                </div>
+                <div class="col-start-2 col-span-2 px-3 py-2 rounded-lg border flex items-center gap-2" style="background: var(--color-paper-3); border-color: var(--color-rule-gold); color: var(--color-ink);">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--color-accent);" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/></svg>
+                  <span>Web y Google Maps</span>
+                </div>
+                <div class="col-start-4 col-span-2 px-3 py-2 rounded-lg border flex items-center gap-2" style="background: var(--color-paper-2); border-color: var(--color-rule); color: var(--color-ink-2);">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--color-accent);" aria-hidden="true"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg>
+                  <span>Redes y accesos</span>
+                </div>
+              </div>
+            </div>
+            <div>
+              <h3 class="text-lg font-medium pb-1.5" style="color: var(--color-ink);">Implementación por etapas claras</h3>
+              <p class="text-sm leading-relaxed" style="color: var(--color-ink-2);">Avanzas con revisiones concretas hasta recibir tu ecosistema completo funcionando.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección Proceso 01 / 02 / 03 en dos columnas abiertas -->
+    <section id="proceso" class="w-full py-[var(--section-gap)] border-t" style="border-color: var(--color-rule);">
+      <div class="max-w-[1200px] mx-auto px-4 sm:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end pb-12">
+          <div class="lg:col-span-7">
+            <h2 class="text-3xl sm:text-4xl font-medium leading-[1.12]" style="font-family: var(--font-display); letter-spacing: var(--tracking-display); color: var(--color-ink);">
+              Cómo armamos tu Kit paso a paso
+            </h2>
+          </div>
+          <div class="lg:col-span-5">
+            <p class="text-sm leading-relaxed" style="color: var(--color-ink-2);">
+              Tres etapas simples para dejar tu negocio visible y con todo a tu nombre.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <!-- Izquierda: Marco con resplandor dorado -->
+          <div class="lg:col-span-6 step-stage border p-6 sm:p-8" style="border-color: var(--color-rule); border-radius: var(--radius-card);">
+            <div class="rounded-xl border p-5" style="background: var(--color-paper); border-color: var(--color-rule);">
+              <div class="flex items-center justify-between pb-4 border-b" style="border-color: var(--color-rule);">
+                <span id="step-preview-tag" class="text-xs font-medium" style="color: var(--color-accent);">Etapa 01</span>
+                <span id="step-preview-status" class="text-xs" style="color: var(--color-muted);">Inicio</span>
+              </div>
+              <div id="step-preview-items" class="pt-4 flex flex-col gap-2.5 text-sm" style="color: var(--color-ink);">
+                <div class="px-3.5 py-2.5 rounded-lg flex items-center gap-2.5" style="background: var(--color-paper-2);">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--color-accent);" aria-hidden="true"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg>
+                  <span>Revisión de rubro, ciudad y objetivo</span>
+                </div>
+                <div class="px-3.5 py-2.5 rounded-lg flex items-center gap-2.5" style="background: var(--color-paper-2);">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--color-accent);" aria-hidden="true"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg>
+                  <span>Recopilación de logo y fotos reales</span>
+                </div>
+                <div class="px-3.5 py-2.5 rounded-lg flex items-center gap-2.5" style="background: var(--color-paper-2);">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--color-accent);" aria-hidden="true"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg>
+                  <span>Elección del Kit en pago único</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Derecha: Detalle y selector 01 / 02 / 03 -->
+          <div class="lg:col-span-6 flex flex-col justify-between gap-8">
+            <div>
+              <h3 id="step-title" class="text-2xl font-medium pb-3" style="color: var(--color-ink);">Diagnóstico y material base</h3>
+              <p id="step-desc" class="text-base leading-relaxed" style="color: var(--color-ink-2);">
+                Ordenamos la información de tu negocio, definimos textos claros y reunimos tus imágenes para construir sin improvisar.
+              </p>
+            </div>
+
+            <div class="flex items-baseline gap-3 pt-4 border-t" style="border-color: var(--color-rule);">
+              <button type="button" data-step="0" class="step-btn text-4xl sm:text-5xl font-medium tabular-nums transition-opacity" style="color: var(--color-accent);">01</button>
+              <span class="text-2xl" style="color: var(--color-muted);">/</span>
+              <button type="button" data-step="1" class="step-btn text-2xl tabular-nums transition-opacity" style="color: var(--color-muted);">02</button>
+              <span class="text-2xl" style="color: var(--color-muted);">/</span>
+              <button type="button" data-step="2" class="step-btn text-2xl tabular-nums transition-opacity" style="color: var(--color-muted);">03</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección 4 Kits con íconos diferenciados y degradado dorado metálico en Kit Intermedio -->
+    <section id="kits" class="w-full py-[var(--section-gap)] border-t" style="border-color: var(--color-rule);">
+      <div class="section-dome max-w-3xl mx-auto pt-10 pb-12 px-4 text-center flex flex-col items-center">
+        <span aria-hidden="true" class="dome-line w-20 h-[2px] rounded-full mb-7"></span>
+        <h2 class="text-3xl sm:text-4xl lg:text-[48px] font-medium leading-[1.1] pb-3" style="font-family: var(--font-display); letter-spacing: var(--tracking-display); color: var(--color-ink);">
+          Kits de Presencia Digital
+        </h2>
+        <p class="text-sm sm:text-base" style="color: var(--color-ink-2);">Pago único en pesos chilenos según la etapa de tu negocio.</p>
+      </div>
+
+      <div class="max-w-[1340px] mx-auto px-4 sm:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5 items-stretch">
+          <!-- Kit Básico -->
+          <article class="kit-dark border p-6 flex flex-col justify-between gap-6" style="border-color: var(--color-rule); border-radius: var(--radius-card);">
+            <div>
+              <div class="w-9 h-9 rounded-lg flex items-center justify-center mb-5" style="background: var(--color-paper-3); color: var(--color-accent);">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg>
+              </div>
+              <h3 class="text-lg font-medium pb-1" style="color: var(--color-ink);">Kit Básico</h3>
+              <p class="text-xs pb-5" style="color: var(--color-muted);">Presencia inicial sin sitio web.</p>
+              <p class="text-3xl font-semibold tabular-nums pb-5" style="color: var(--color-ink);">$130.000</p>
+              <a href="#contacto" data-kit="Kit Básico" data-price="130000" class="w-full min-h-[42px] rounded-xl text-sm font-medium no-underline flex items-center justify-center border transition-transform active:scale-[0.98]" style="background: var(--color-paper-3); border-color: var(--color-rule); color: var(--color-ink);">
+                Elegir Básico
+              </a>
+              <ul class="pt-6 mt-6 border-t flex flex-col gap-2.5 text-xs" style="border-color: var(--color-rule); color: var(--color-ink-2);">
+                <li class="flex items-start gap-2"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="shrink-0 mt-0.5" style="color: var(--color-accent);" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>Instagram y Facebook configurados</span></li>
+                <li class="flex items-start gap-2"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="shrink-0 mt-0.5" style="color: var(--color-accent);" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>Google Perfil de Empresa</span></li>
+                <li class="flex items-start gap-2"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="shrink-0 mt-0.5" style="color: var(--color-accent);" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>Enlace a WhatsApp Business</span></li>
+                <li class="flex items-start gap-2"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="shrink-0 mt-0.5" style="color: var(--color-accent);" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>3 plantillas editables</span></li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Kit Intermedio (Estrella en dorado metálico) -->
+          <article class="kit-featured p-6 flex flex-col justify-between gap-6" style="border-radius: var(--radius-card); color: var(--color-accent-ink);">
+            <div>
+              <div class="flex items-center justify-between mb-5">
+                <div class="w-9 h-9 rounded-lg flex items-center justify-center" style="background: var(--color-rule-dark); color: var(--color-accent-ink);">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                </div>
+                <span class="px-2.5 py-1 rounded-full text-xs font-medium" style="background: var(--color-accent-ink); color: var(--color-ink);">Más elegido</span>
+              </div>
+              <h3 class="text-lg font-semibold pb-1">Kit Intermedio</h3>
+              <p class="text-xs pb-5 opacity-85">Ideal para negocios que buscan clientes.</p>
+              <p class="text-3xl font-semibold tabular-nums pb-5">$290.000</p>
+              <a href="#contacto" data-kit="Kit Intermedio" data-price="290000" class="w-full min-h-[42px] rounded-xl text-sm font-medium no-underline flex items-center justify-center transition-transform active:scale-[0.98]" style="background: var(--color-accent-ink); color: var(--color-ink);">
+                Elegir Intermedio
+              </a>
+              <ul class="pt-6 mt-6 border-t flex flex-col gap-2.5 text-xs font-medium" style="border-color: var(--color-rule-dark);">
+                <li class="flex items-start gap-2"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" class="shrink-0 mt-0.5" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>Web profesional hasta 4 secciones</span></li>
+                <li class="flex items-start gap-2"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" class="shrink-0 mt-0.5" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>Hasta 3 redes sociales</span></li>
+                <li class="flex items-start gap-2"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" class="shrink-0 mt-0.5" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>Google Maps conectado a la web</span></li>
+                <li class="flex items-start gap-2"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" class="shrink-0 mt-0.5" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>SEO inicial y certificado SSL</span></li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Kit Full -->
+          <article class="kit-dark border p-6 flex flex-col justify-between gap-6" style="border-color: var(--color-rule); border-radius: var(--radius-card);">
+            <div>
+              <div class="w-9 h-9 rounded-lg flex items-center justify-center mb-5" style="background: var(--color-paper-3); color: var(--color-accent);">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 10 5-10 5L2 7l10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
+              </div>
+              <h3 class="text-lg font-medium pb-1" style="color: var(--color-ink);">Kit Full</h3>
+              <p class="text-xs pb-5" style="color: var(--color-muted);">Ecosistema completo de marca.</p>
+              <p class="text-3xl font-semibold tabular-nums pb-5" style="color: var(--color-ink);">$550.000</p>
+              <a href="#contacto" data-kit="Kit Full" data-price="550000" class="w-full min-h-[42px] rounded-xl text-sm font-medium no-underline flex items-center justify-center border transition-transform active:scale-[0.98]" style="background: var(--color-paper-3); border-color: var(--color-rule-gold); color: var(--color-ink);">
+                Elegir Full
+              </a>
+              <ul class="pt-6 mt-6 border-t flex flex-col gap-2.5 text-xs" style="border-color: var(--color-rule); color: var(--color-ink-2);">
+                <li class="flex items-start gap-2"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="shrink-0 mt-0.5" style="color: var(--color-accent);" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>Web corporativa hasta 8 secciones</span></li>
+                <li class="flex items-start gap-2"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="shrink-0 mt-0.5" style="color: var(--color-accent);" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>Todas las redes + WhatsApp catálogo</span></li>
+                <li class="flex items-start gap-2"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="shrink-0 mt-0.5" style="color: var(--color-accent);" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>Correos corporativos y píxel</span></li>
+                <li class="flex items-start gap-2"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="shrink-0 mt-0.5" style="color: var(--color-accent);" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>6 plantillas editables de marca</span></li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Kit Full + Tienda Online -->
+          <article class="kit-dark border p-6 flex flex-col justify-between gap-6" style="border-color: var(--color-rule); border-radius: var(--radius-card);">
+            <div>
+              <div class="w-9 h-9 rounded-lg flex items-center justify-center mb-5" style="background: var(--color-paper-3); color: var(--color-accent);">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+              </div>
+              <h3 class="text-lg font-medium pb-1" style="color: var(--color-ink);">Full + Tienda</h3>
+              <p class="text-xs pb-5" style="color: var(--color-muted);">Vende directo desde tu web.</p>
+              <p class="text-3xl font-semibold tabular-nums pb-5" style="color: var(--color-ink);">$800.000</p>
+              <a href="#contacto" data-kit="Full + Tienda" data-price="800000" class="w-full min-h-[42px] rounded-xl text-sm font-medium no-underline flex items-center justify-center transition-transform active:scale-[0.98]" style="background: var(--color-ink); color: var(--color-paper);">
+                Elegir Tienda
+              </a>
+              <ul class="pt-6 mt-6 border-t flex flex-col gap-2.5 text-xs" style="border-color: var(--color-rule); color: var(--color-ink-2);">
+                <li class="flex items-start gap-2"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="shrink-0 mt-0.5" style="color: var(--color-accent);" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>Tienda online con carrito</span></li>
+                <li class="flex items-start gap-2"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="shrink-0 mt-0.5" style="color: var(--color-accent);" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>Webpay, Mercado Pago o Flow</span></li>
+                <li class="flex items-start gap-2"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="shrink-0 mt-0.5" style="color: var(--color-accent);" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>Gestión de pedidos y envíos</span></li>
+                <li class="flex items-start gap-2"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="shrink-0 mt-0.5" style="color: var(--color-accent);" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>Todo el ecosistema del Kit Full</span></li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección Portafolio con imágenes reales tratadas en Kiln y brillo dorado -->
+    <section id="portafolio" class="w-full py-[var(--section-gap)] border-t" style="border-color: var(--color-rule);">
+      <div class="max-w-[1200px] mx-auto px-4 sm:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end pb-10">
+          <div class="lg:col-span-7">
+            <h2 class="text-3xl sm:text-4xl font-medium leading-[1.12]" style="font-family: var(--font-display); letter-spacing: var(--tracking-display); color: var(--color-ink);">
+              Proyectos entregados
+            </h2>
+          </div>
+          <div class="lg:col-span-5">
+            <p class="text-sm leading-relaxed" style="color: var(--color-ink-2);">
+              Muestras visuales de lo que incluye cada Kit. Listos para reemplazar por tus propias capturas cuando quieras.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <article class="portfolio-card border p-5 flex flex-col gap-4" style="border-color: var(--color-rule); border-radius: var(--radius-card);">
+            <div data-slot="portfolio-1" data-label="Web Profesional" class="aspect-[16/10] rounded-xl border">
+              <img
+                src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Acer_Swift_3_rear-right_edge.jpg/1280px-Acer_Swift_3_rear-right_edge.jpg"
+                srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Acer_Swift_3_rear-right_edge.jpg/960px-Acer_Swift_3_rear-right_edge.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Acer_Swift_3_rear-right_edge.jpg/1280px-Acer_Swift_3_rear-right_edge.jpg 1280w"
+                sizes="(min-width: 768px) 33vw, 100vw"
+                width="3825"
+                height="2550"
+                alt="Computador portátil sobre escritorio de madera para diseño web profesional"
+                style="object-position: 60% 50%"
+                loading="lazy"
+              />
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <p class="text-sm font-medium" style="color: var(--color-ink);">Web Profesional</p>
+                <p class="text-xs pt-1" style="color: var(--color-muted);">Kit Intermedio</p>
+              </div>
+              <span class="w-8 h-8 rounded-lg border flex items-center justify-center shrink-0" style="background: var(--color-paper); border-color: var(--color-rule); color: var(--color-accent);">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+              </span>
+            </div>
+          </article>
+
+          <article class="portfolio-card border p-5 flex flex-col gap-4" style="border-color: var(--color-rule); border-radius: var(--radius-card);">
+            <div data-slot="portfolio-2" data-label="Sitio Corporativo" class="aspect-[16/10] rounded-xl border">
+              <img
+                src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/CM_Deep_Ellum_12122018-28_%281%29.jpg/1280px-CM_Deep_Ellum_12122018-28_%281%29.jpg"
+                srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/CM_Deep_Ellum_12122018-28_%281%29.jpg/960px-CM_Deep_Ellum_12122018-28_%281%29.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/CM_Deep_Ellum_12122018-28_%281%29.jpg/1280px-CM_Deep_Ellum_12122018-28_%281%29.jpg 1280w"
+                sizes="(min-width: 768px) 33vw, 100vw"
+                width="5472"
+                height="3648"
+                alt="Equipo de trabajo con computadores en espacio corporativo luminoso"
+                loading="lazy"
+              />
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <p class="text-sm font-medium" style="color: var(--color-ink);">Sitio Corporativo</p>
+                <p class="text-xs pt-1" style="color: var(--color-muted);">Kit Full</p>
+              </div>
+              <span class="w-8 h-8 rounded-lg border flex items-center justify-center shrink-0" style="background: var(--color-paper); border-color: var(--color-rule); color: var(--color-accent);">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+              </span>
+            </div>
+          </article>
+
+          <article class="portfolio-card border p-5 flex flex-col gap-4" style="border-color: var(--color-rule); border-radius: var(--radius-card);">
+            <div data-slot="portfolio-3" data-label="Tienda Online" class="aspect-[16/10] rounded-xl border">
+              <img
+                src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Sabor_Espana_shop_interior_Cala_Millor.jpg/1280px-Sabor_Espana_shop_interior_Cala_Millor.jpg"
+                srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Sabor_Espana_shop_interior_Cala_Millor.jpg/960px-Sabor_Espana_shop_interior_Cala_Millor.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Sabor_Espana_shop_interior_Cala_Millor.jpg/1280px-Sabor_Espana_shop_interior_Cala_Millor.jpg 1280w"
+                sizes="(min-width: 768px) 33vw, 100vw"
+                width="4080"
+                height="3060"
+                alt="Interior de tienda comercial con estanterías e iluminación cálida"
+                loading="lazy"
+              />
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <p class="text-sm font-medium" style="color: var(--color-ink);">Tienda Online</p>
+                <p class="text-xs pt-1" style="color: var(--color-muted);">Kit Full + Tienda</p>
+              </div>
+              <span class="w-8 h-8 rounded-lg border flex items-center justify-center shrink-0" style="background: var(--color-paper); border-color: var(--color-rule); color: var(--color-accent);">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+              </span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección Preguntas frecuentes con cúpula dorada -->
+    <section id="preguntas" class="w-full py-[var(--section-gap)] border-t" style="border-color: var(--color-rule);">
+      <div class="section-dome max-w-3xl mx-auto pt-10 pb-10 px-4 text-center flex flex-col items-center">
+        <span aria-hidden="true" class="dome-line w-20 h-[2px] rounded-full mb-7"></span>
+        <h2 class="text-3xl sm:text-4xl font-medium leading-[1.12]" style="font-family: var(--font-display); letter-spacing: var(--tracking-display); color: var(--color-ink);">
+          Preguntas frecuentes
+        </h2>
+      </div>
+
+      <div class="max-w-3xl mx-auto px-4 sm:px-8 flex flex-col gap-3">
+        <div class="border overflow-hidden" style="background: var(--color-paper-2); border-color: var(--color-rule); border-radius: 14px;">
+          <button type="button" aria-expanded="false" class="faq-trigger w-full px-5 py-4 flex items-center justify-between gap-4 text-left text-sm font-medium" style="color: var(--color-ink);">
+            <span>¿El pago es único?</span>
+            <span class="faq-icon text-lg leading-none transition-transform duration-200" style="color: var(--color-accent);">+</span>
+          </button>
+          <div class="grid grid-rows-[0fr] opacity-0 transition-[grid-template-rows,opacity] duration-200">
+            <div class="overflow-hidden">
+              <p class="px-5 pb-4 text-sm leading-relaxed" style="color: var(--color-ink-2);">Sí. Pagas una sola vez por la implementación completa de tu Kit, sin mensualidades obligatorias.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="border overflow-hidden" style="background: var(--color-paper-2); border-color: var(--color-rule); border-radius: 14px;">
+          <button type="button" aria-expanded="false" class="faq-trigger w-full px-5 py-4 flex items-center justify-between gap-4 text-left text-sm font-medium" style="color: var(--color-ink);">
+            <span>¿Las cuentas quedan a mi nombre?</span>
+            <span class="faq-icon text-lg leading-none transition-transform duration-200" style="color: var(--color-accent);">+</span>
+          </button>
+          <div class="grid grid-rows-[0fr] opacity-0 transition-[grid-template-rows,opacity] duration-200">
+            <div class="overflow-hidden">
+              <p class="px-5 pb-4 text-sm leading-relaxed" style="color: var(--color-ink-2);">Totalmente. Te entregamos todos los accesos de tu web, Google Maps, redes sociales y plantillas editables.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="border overflow-hidden" style="background: var(--color-paper-2); border-color: var(--color-rule); border-radius: 14px;">
+          <button type="button" aria-expanded="false" class="faq-trigger w-full px-5 py-4 flex items-center justify-between gap-4 text-left text-sm font-medium" style="color: var(--color-ink);">
+            <span>¿Qué incluye la Tienda Online?</span>
+            <span class="faq-icon text-lg leading-none transition-transform duration-200" style="color: var(--color-accent);">+</span>
+          </button>
+          <div class="grid grid-rows-[0fr] opacity-0 transition-[grid-template-rows,opacity] duration-200">
+            <div class="overflow-hidden">
+              <p class="px-5 pb-4 text-sm leading-relaxed" style="color: var(--color-ink-2);">Carrito de compras, integración con Webpay, Mercado Pago o Flow, gestión de pedidos y configuración de envíos.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="border overflow-hidden" style="background: var(--color-paper-2); border-color: var(--color-rule); border-radius: 14px;">
+          <button type="button" aria-expanded="false" class="faq-trigger w-full px-5 py-4 flex items-center justify-between gap-4 text-left text-sm font-medium" style="color: var(--color-ink);">
+            <span>¿Puedo partir con el Básico?</span>
+            <span class="faq-icon text-lg leading-none transition-transform duration-200" style="color: var(--color-accent);">+</span>
+          </button>
+          <div class="grid grid-rows-[0fr] opacity-0 transition-[grid-template-rows,opacity] duration-200">
+            <div class="overflow-hidden">
+              <p class="px-5 pb-4 text-sm leading-relaxed" style="color: var(--color-ink-2);">Sí. Puedes comenzar con redes y Google Maps, y sumar tu página web o tienda más adelante.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer completo: CTA + 4 columnas con redes sociales + watermark + créditos -->
+  <footer id="contacto" class="glow-bottom relative w-full border-t overflow-hidden pt-16 pb-10" style="background: var(--color-band); border-color: var(--color-rule); color: var(--color-band-ink);">
+    <div class="max-w-[1200px] mx-auto px-4 sm:px-8 relative z-10">
+      <!-- CTA superior del footer -->
+      <div class="max-w-xl mx-auto text-center flex flex-col items-center pb-14 border-b" style="border-color: var(--color-rule);">
+        <span class="text-sm font-medium pb-3" style="color: var(--color-accent);">DHBR Digital</span>
+        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-medium leading-[1.15] pb-6" style="font-family: var(--font-display); color: var(--color-ink);">
+          Cuando quieras ordenar tu presencia, partimos hoy.
+        </h2>
+        <a href="#kits" data-kit="Consulta general" data-price="0" class="inline-flex items-center justify-center gap-2 min-h-[46px] px-7 rounded-xl text-sm font-medium no-underline transition-transform active:scale-[0.98]" style="background: linear-gradient(180deg, var(--color-gold-top), var(--color-gold-bottom)); color: var(--color-accent-ink); box-shadow: 0 0 28px var(--color-glow-mid);">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          <span>Cotizar por WhatsApp</span>
+        </a>
+      </div>
+
+      <!-- Grid de 4 columnas con marca, redes sociales, navegación y kits -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 py-12">
+        <div class="lg:col-span-5 flex flex-col gap-4">
+          <a href="#inicio" class="flex items-center gap-2.5 no-underline w-fit">
+            <span class="w-8 h-8 rounded-lg flex items-center justify-center border shrink-0" style="background: var(--color-paper-3); border-color: var(--color-rule-gold); color: var(--color-accent);">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                <path d="M2 17l10 5 10-5"/>
+                <path d="M2 12l10 5 10-5"/>
+              </svg>
+            </span>
+            <span class="text-base font-semibold" style="font-family: var(--font-display); color: var(--color-ink);">DHBR Digital</span>
+          </a>
+          <p class="text-sm leading-relaxed max-w-sm" style="color: var(--color-ink-2);">
+            Kits de Presencia Digital llave en mano para emprendedores y negocios en Chile. Tu socio digital para crecer.
+          </p>
+          <!-- Redes sociales con íconos reales -->
+          <div class="flex items-center gap-2.5 pt-2" aria-label="Redes sociales">
+            <a href="#contacto" aria-label="Instagram de DHBR Digital" class="social-pill w-10 h-10 rounded-xl border flex items-center justify-center no-underline">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+            </a>
+            <a href="#contacto" aria-label="Facebook de DHBR Digital" class="social-pill w-10 h-10 rounded-xl border flex items-center justify-center no-underline">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            </a>
+            <a href="#contacto" aria-label="TikTok de DHBR Digital" class="social-pill w-10 h-10 rounded-xl border flex items-center justify-center no-underline">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
+            </a>
+            <a href="#contacto" data-kit="Consulta general" data-price="0" aria-label="WhatsApp de DHBR Digital" class="social-pill w-10 h-10 rounded-xl border flex items-center justify-center no-underline">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            </a>
+            <a href="#contacto" aria-label="Correo de DHBR Digital" class="social-pill w-10 h-10 rounded-xl border flex items-center justify-center no-underline">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-2 flex flex-col gap-3">
+          <p class="text-sm font-medium" style="color: var(--color-ink);">Navegación</p>
+          <ul class="flex flex-col gap-2 text-sm" style="color: var(--color-ink-2);">
+            <li><a href="#beneficios" class="no-underline hover:opacity-80">Beneficios</a></li>
+            <li><a href="#proceso" class="no-underline hover:opacity-80">Proceso</a></li>
+            <li><a href="#kits" class="no-underline hover:opacity-80">Kits de Presencia</a></li>
+            <li><a href="#portafolio" class="no-underline hover:opacity-80">Portafolio</a></li>
+            <li><a href="#preguntas" class="no-underline hover:opacity-80">Preguntas</a></li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-2 flex flex-col gap-3">
+          <p class="text-sm font-medium" style="color: var(--color-ink);">Kits disponibles</p>
+          <ul class="flex flex-col gap-2 text-sm" style="color: var(--color-ink-2);">
+            <li><a href="#kits" class="no-underline hover:opacity-80">Básico ($130.000)</a></li>
+            <li><a href="#kits" class="no-underline hover:opacity-80">Intermedio ($290.000)</a></li>
+            <li><a href="#kits" class="no-underline hover:opacity-80">Full ($550.000)</a></li>
+            <li><a href="#kits" class="no-underline hover:opacity-80">Full + Tienda ($800.000)</a></li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-3 flex flex-col gap-3">
+          <p class="text-sm font-medium" style="color: var(--color-ink);">Modalidad y contacto</p>
+          <p class="text-sm leading-relaxed" style="color: var(--color-muted);">
+            Atención remota en todo Chile. Pago único en CLP sin mensualidades ocultas.
+          </p>
+          <div class="pt-1 flex flex-col gap-2 text-xs" style="color: var(--color-ink-2);">
+            <span data-slot="whatsapp-number" data-label="Número de WhatsApp" class="flex items-center gap-2">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="color: var(--color-accent);" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              <span>WhatsApp directo por confirmar</span>
+            </span>
+            <span data-slot="contact-email" data-label="Correo de contacto" class="flex items-center gap-2">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="color: var(--color-accent);" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              <span>Correo comercial por confirmar</span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <p aria-hidden="true" class="text-center font-bold select-none pointer-events-none leading-none pb-8 text-5xl sm:text-7xl lg:text-[116px]" style="font-family: var(--font-display); color: var(--color-watermark);">
+        DHBR DIGITAL
+      </p>
+
+      <div class="pt-6 border-t flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs" style="border-color: var(--color-rule); color: var(--color-muted);">
+        <div class="flex flex-wrap items-center gap-3">
+          <p>DHBR Digital: Kits de Presencia Digital</p>
+          <button type="button" id="open-admin-demo" class="underline decoration-dotted underline-offset-4 hover:opacity-80 cursor-pointer" style="color: var(--color-accent);">Panel vendedores (Demo)</button>
+        </div>
+        <p>
+          Photographs:
+          <a href="https://commons.wikimedia.org/wiki/File:Acer_Swift_3_rear-right_edge.jpg" target="_blank" rel="noopener noreferrer">Bobulous</a>,
+          <a href="https://commons.wikimedia.org/wiki/File:CM_Deep_Ellum_12122018-28_(1).jpg" target="_blank" rel="noopener noreferrer">Thecommondesk</a>,
+          <a href="https://commons.wikimedia.org/wiki/File:Sabor_Espana_shop_interior_Cala_Millor.jpg" target="_blank" rel="noopener noreferrer">Steffen Mokosch</a>
+          (CC BY-SA 4.0, Wikimedia Commons)
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Menú móvil
+    const menuBtn = document.getElementById("menu-toggle");
+    const mobileMenu = document.getElementById("mobile-menu");
+    const iconOpen = document.getElementById("icon-open");
+    const iconClose = document.getElementById("icon-close");
+    if (menuBtn && mobileMenu) {
+      menuBtn.addEventListener("click", () => {
+        const isOpen = !mobileMenu.hidden;
+        mobileMenu.hidden = isOpen;
+        iconOpen.hidden = !isOpen;
+        iconClose.hidden = isOpen;
+        menuBtn.setAttribute("aria-expanded", String(!isOpen));
+      });
+      mobileMenu.querySelectorAll("a").forEach((a) => {
+        a.addEventListener("click", () => {
+          mobileMenu.hidden = true;
+          iconOpen.hidden = false;
+          iconClose.hidden = true;
+          menuBtn.setAttribute("aria-expanded", "false");
+        });
+      });
+    }
+
+    // Proceso interactivo 01 / 02 / 03
+    const steps = [
+      {
+        tag: "Etapa 01",
+        status: "Inicio",
+        title: "Diagnóstico y material base",
+        desc: "Ordenamos la información de tu negocio, definimos textos claros y reunimos tus imágenes para construir sin improvisar.",
+        items: ["Revisión de rubro, ciudad y objetivo", "Recopilación de logo y fotos reales", "Elección del Kit en pago único"]
+      },
+      {
+        tag: "Etapa 02",
+        status: "Construcción",
+        title: "Web, redes y Google Maps",
+        desc: "Armamos tu sitio responsivo, configuramos tus perfiles sociales y verificamos tu ubicación en Google.",
+        items: ["Diseño adaptado a celular y computador", "Botones directos hacia WhatsApp Business", "SEO inicial, SSL o medios de pago"]
+      },
+      {
+        tag: "Etapa 03",
+        status: "Entrega",
+        title: "Validación y entrega total",
+        desc: "Probamos cada enlace contigo, publicamos todo y te entregamos tus accesos y plantillas editables.",
+        items: ["Revisión en vivo antes de lanzar", "Entrega completa de cuentas y claves", "Plantillas editables listas para usar"]
+      }
+    ];
+    let currentStep = 0;
+    const stepButtons = document.querySelectorAll(".step-btn");
+    const stepTitle = document.getElementById("step-title");
+    const stepDesc = document.getElementById("step-desc");
+    const stepTag = document.getElementById("step-preview-tag");
+    const stepStatus = document.getElementById("step-preview-status");
+    const stepItems = document.getElementById("step-preview-items");
+
+    const checkSvg = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--color-accent);" aria-hidden="true"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg>`;
+
+    function renderStep(idx) {
+      currentStep = (idx + steps.length) % steps.length;
+      const s = steps[currentStep];
+      stepTitle.textContent = s.title;
+      stepDesc.textContent = s.desc;
+      stepTag.textContent = s.tag;
+      stepStatus.textContent = s.status;
+      stepItems.innerHTML = s.items.map((txt) => `<div class="px-3.5 py-2.5 rounded-lg flex items-center gap-2.5" style="background: var(--color-paper-2);">${checkSvg}<span>${txt}</span></div>`).join("");
+      stepButtons.forEach((btn, i) => {
+        if (i === currentStep) {
+          btn.style.color = "var(--color-accent)";
+          btn.className = "step-btn text-4xl sm:text-5xl font-medium tabular-nums transition-opacity";
+        } else {
+          btn.style.color = "var(--color-muted)";
+          btn.className = "step-btn text-2xl tabular-nums transition-opacity";
+        }
+      });
+    }
+    stepButtons.forEach((btn) => btn.addEventListener("click", () => renderStep(Number(btn.dataset.step))));
+
+    // FAQ Acordeón bidireccional
+    document.querySelectorAll(".faq-trigger").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const expanded = btn.getAttribute("aria-expanded") === "true";
+        const panel = btn.nextElementSibling;
+        const icon = btn.querySelector(".faq-icon");
+        btn.setAttribute("aria-expanded", String(!expanded));
+        if (!expanded) {
+          panel.classList.remove("grid-rows-[0fr]", "opacity-0");
+          panel.classList.add("grid-rows-[1fr]", "opacity-100");
+          if (icon) icon.style.transform = "rotate(45deg)";
+        } else {
+          panel.classList.remove("grid-rows-[1fr]", "opacity-100");
+          panel.classList.add("grid-rows-[0fr]", "opacity-0");
+          if (icon) icon.style.transform = "rotate(0deg)";
+        }
+      });
+    });
+
+    // Soporte para carga de imágenes en data-slot (Hallmark)
+    window.hallmarkSlots = function hallmarkSlots() {
+      document.querySelectorAll("[data-slot]").forEach((el) => {
+        el.setAttribute("data-slot-ready", "true");
+      });
+    };
+    window.hallmarkSlots();
+
+    // --- Prototipo Referidos WhatsApp + Panel Admin (Demo localStorage) ---
+    const WA_PHONE = "56900000000"; // Reemplazar con número real de DHBR Digital
+    const DEFAULT_COMMISSIONS = {
+      "Kit Básico": 15000,
+      "Kit Intermedio": 35000,
+      "Kit Full": 65000,
+      "Full + Tienda": 95000,
+      "Consulta general": 0
+    };
+
+    const getStored = (k, fallback) => {
+      try { return JSON.parse(localStorage.getItem(k) || "null") ?? fallback; } catch { return fallback; }
+    };
+    const setStored = (k, val) => {
+      try { localStorage.setItem(k, JSON.stringify(val)); } catch {}
+    };
+    const clp = (n) => "$" + Number(n || 0).toLocaleString("es-CL");
+    const cleanRef = (val) => String(val || "").trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "").slice(0, 20);
+
+    // Capturar ?ref=CODIGO desde la URL y persistirlo
+    const urlParams = new URLSearchParams(window.location.search);
+    const paramRef = cleanRef(urlParams.get("ref"));
+    if (paramRef) localStorage.setItem("dhbr_ref", paramRef);
+    let activeRef = cleanRef(localStorage.getItem("dhbr_ref"));
+
+    // UI dinámica (píldora ref, toast WhatsApp y modal Admin)
+    const demoHost = document.createElement("div");
+    demoHost.innerHTML = `
+      <div id="ref-badge" hidden class="fixed bottom-4 left-4 z-40 px-3.5 py-2 rounded-full border text-xs flex items-center gap-2 backdrop-blur-md" style="background: var(--color-paper-2); border-color: var(--color-rule-gold); color: var(--color-ink);">
+        <span class="w-2 h-2 rounded-full" style="background: var(--color-accent);"></span>
+        <span>Referido activo: <strong id="ref-badge-code" style="color: var(--color-accent);"></strong></span>
+        <button type="button" id="ref-clear-btn" class="ml-1 opacity-70 hover:opacity-100 cursor-pointer" aria-label="Quitar código">&times;</button>
+      </div>
+
+      <div id="wa-toast" hidden class="fixed bottom-4 right-4 z-50 max-w-sm w-[calc(100vw-2rem)] p-4 rounded-2xl border backdrop-blur-md flex flex-col gap-3" style="background: var(--color-paper-2); border-color: var(--color-rule-gold); color: var(--color-ink);">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <p class="text-xs font-medium" style="color: var(--color-accent);">Lead registrado para WhatsApp</p>
+            <p id="wa-toast-kit" class="text-sm font-semibold"></p>
+          </div>
+          <button type="button" id="wa-toast-close" class="text-sm opacity-70 hover:opacity-100 cursor-pointer" aria-label="Cerrar aviso">&times;</button>
+        </div>
+        <p id="wa-toast-msg" class="text-xs p-2.5 rounded-lg border leading-relaxed select-all" style="background: var(--color-paper-3); border-color: var(--color-rule); color: var(--color-ink-2);"></p>
+        <div class="flex items-center gap-2">
+          <a id="wa-toast-link" href="#kits" target="_blank" rel="noopener noreferrer" class="flex-1 min-h-[38px] rounded-xl text-xs font-medium no-underline flex items-center justify-center" style="background: linear-gradient(180deg, var(--color-gold-top), var(--color-gold-bottom)); color: var(--color-accent-ink);">Abrir WhatsApp</a>
+          <button type="button" id="wa-toast-admin" class="px-3 min-h-[38px] rounded-xl text-xs border cursor-pointer" style="border-color: var(--color-rule); color: var(--color-ink-2);">Ver Panel</button>
+        </div>
+      </div>
+
+      <div id="admin-modal" hidden class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="w-full max-w-4xl max-h-[88vh] overflow-y-auto rounded-2xl border p-5 sm:p-6 flex flex-col gap-6" style="background: var(--color-paper-2); border-color: var(--color-rule-gold); color: var(--color-ink);">
+          <div class="flex items-center justify-between gap-4 pb-4 border-b" style="border-color: var(--color-rule);">
+            <div>
+              <p class="text-xs font-medium" style="color: var(--color-accent);">Prototipo privado</p>
+              <h2 class="text-xl font-semibold" style="font-family: var(--font-display);">Panel de Vendedores y Comisiones</h2>
+            </div>
+            <button type="button" id="close-admin-demo" class="px-3 py-1.5 rounded-lg border text-xs cursor-pointer" style="border-color: var(--color-rule); color: var(--color-ink-2);">Cerrar</button>
+          </div>
+
+          <!-- Simulador de link de referido -->
+          <div class="p-4 rounded-xl border flex flex-col sm:flex-row sm:items-center justify-between gap-3" style="background: var(--color-paper-3); border-color: var(--color-rule);">
+            <div class="text-xs">
+              <p class="font-medium" style="color: var(--color-ink);">Simular visita con ?ref=codigo</p>
+              <p style="color: var(--color-muted);">Elige un código, cierra el panel y haz clic en cualquier Kit para probar.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" data-sim-ref="JUAN10" class="sim-ref-btn px-3 py-1.5 rounded-lg border text-xs cursor-pointer" style="border-color: var(--color-rule-gold); color: var(--color-accent);">?ref=JUAN10</button>
+              <button type="button" data-sim-ref="SOFIA25" class="sim-ref-btn px-3 py-1.5 rounded-lg border text-xs cursor-pointer" style="border-color: var(--color-rule-gold); color: var(--color-accent);">?ref=SOFIA25</button>
+              <button type="button" data-sim-ref="" class="sim-ref-btn px-3 py-1.5 rounded-lg border text-xs cursor-pointer" style="border-color: var(--color-rule); color: var(--color-muted);">Sin código</button>
+            </div>
+          </div>
+
+          <!-- Comisiones fijas por Kit -->
+          <div>
+            <h3 class="text-sm font-medium pb-2.5">Comisión fija por Kit (CLP)</h3>
+            <div id="commission-inputs" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+          </div>
+
+          <!-- Resumen por vendedor -->
+          <div>
+            <h3 class="text-sm font-medium pb-2.5">Resumen por vendedor (ventas aprobadas)</h3>
+            <div id="seller-summary" class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs"></div>
+          </div>
+
+          <!-- Listado de leads / ventas -->
+          <div>
+            <div class="flex items-center justify-between pb-2.5">
+              <h3 class="text-sm font-medium">Solicitudes desde WhatsApp</h3>
+              <button type="button" id="clear-leads-btn" class="text-xs underline cursor-pointer" style="color: var(--color-muted);">Limpiar demo</button>
+            </div>
+            <div id="leads-list" class="flex flex-col gap-2.5 text-xs"></div>
+          </div>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(demoHost);
+
+    const refBadge = document.getElementById("ref-badge");
+    const refBadgeCode = document.getElementById("ref-badge-code");
+    const waToast = document.getElementById("wa-toast");
+    const waToastKit = document.getElementById("wa-toast-kit");
+    const waToastMsg = document.getElementById("wa-toast-msg");
+    const waToastLink = document.getElementById("wa-toast-link");
+    const adminModal = document.getElementById("admin-modal");
+
+    function syncRefBadge() {
+      if (activeRef) {
+        refBadgeCode.textContent = activeRef;
+        refBadge.hidden = false;
+      } else {
+        refBadge.hidden = true;
+      }
+    }
+
+    function setActiveRef(code) {
+      activeRef = cleanRef(code);
+      if (activeRef) localStorage.setItem("dhbr_ref", activeRef);
+      else localStorage.removeItem("dhbr_ref");
+      syncRefBadge();
+    }
+
+    function renderAdminPanel() {
+      const commissions = getStored("dhbr_commissions", DEFAULT_COMMISSIONS);
+      const leads = getStored("dhbr_leads", []);
+
+      // Inputs de comisión por Kit
+      const commBox = document.getElementById("commission-inputs");
+      commBox.innerHTML = ["Kit Básico", "Kit Intermedio", "Kit Full", "Full + Tienda"].map((kit) => `
+        <label class="p-3 rounded-xl border flex flex-col gap-1 text-xs" style="background: var(--color-paper-3); border-color: var(--color-rule);">
+          <span style="color: var(--color-muted);">${kit}</span>
+          <input type="number" min="0" step="1000" data-comm-kit="${kit}" value="${Number(commissions[kit] ?? 0)}" class="w-full bg-transparent text-sm font-semibold tabular-nums outline-none" style="color: var(--color-ink);" />
+        </label>
+      `).join("");
+
+      commBox.querySelectorAll("input").forEach((inp) => {
+        inp.addEventListener("change", () => {
+          const next = getStored("dhbr_commissions", DEFAULT_COMMISSIONS);
+          next[inp.dataset.commKit] = Math.max(0, Number(inp.value) || 0);
+          setStored("dhbr_commissions", next);
+          renderAdminPanel();
+        });
+      });
+
+      // Resumen por vendedor
+      const bySeller = {};
+      leads.filter((l) => l.status === "aprobada").forEach((l) => {
+        const seller = l.ref || "DIRECTO";
+        if (!bySeller[seller]) bySeller[seller] = { count: 0, total: 0, kits: {} };
+        bySeller[seller].count += 1;
+        bySeller[seller].total += Number(commissions[l.kit] || 0);
+        bySeller[seller].kits[l.kit] = (bySeller[seller].kits[l.kit] || 0) + 1;
+      });
+
+      const summaryBox = document.getElementById("seller-summary");
+      const sellers = Object.entries(bySeller);
+      summaryBox.innerHTML = sellers.length
+        ? sellers.map(([seller, info]) => {
+            const breakdown = Object.entries(info.kits).map(([k, c]) => `${c}x ${k}`).join(", ");
+            return `
+              <div class="p-3.5 rounded-xl border flex flex-col gap-1" style="background: var(--color-paper-3); border-color: var(--color-rule-gold);">
+                <div class="flex items-center justify-between">
+                  <span class="font-semibold" style="color: var(--color-accent);">${seller}</span>
+                  <span style="color: var(--color-muted);">${info.count} venta(s)</span>
+                </div>
+                <p class="text-lg font-semibold tabular-nums" style="color: var(--color-ink);">${clp(info.total)}</p>
+                <p style="color: var(--color-ink-2);">${breakdown}</p>
+              </div>
+            `;
+          }).join("")
+        : `<p class="col-span-full p-3 rounded-xl border" style="border-color: var(--color-rule); color: var(--color-muted);">Aún no hay ventas aprobadas. Haz clic en un Kit y aprueba la solicitud abajo.</p>`;
+
+      // Listado de leads
+      const listBox = document.getElementById("leads-list");
+      listBox.innerHTML = leads.length
+        ? leads.slice().reverse().map((l) => {
+            const commVal = Number(commissions[l.kit] || 0);
+            const badgeColor = l.status === "aprobada" ? "var(--color-accent)" : l.status === "descartada" ? "var(--color-muted)" : "var(--color-ink)";
+            return `
+              <div class="p-3 rounded-xl border flex flex-col sm:flex-row sm:items-center justify-between gap-3" style="background: var(--color-paper-3); border-color: var(--color-rule);">
+                <div class="flex flex-col gap-0.5">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="font-medium" style="color: var(--color-ink);">${l.kit}</span>
+                    <span class="px-2 py-0.5 rounded-full border text-[11px]" style="border-color: var(--color-rule-gold); color: var(--color-accent);">${l.ref || "DIRECTO"}</span>
+                    <span class="text-[11px] uppercase" style="color: ${badgeColor};">${l.status}</span>
+                  </div>
+                  <p style="color: var(--color-muted);">${l.date} · Comisión estimada: ${clp(commVal)}</p>
+                </div>
+                <div class="flex items-center gap-2">
+                  ${l.status !== "aprobada" ? `<button type="button" data-lead-action="aprobada" data-lead-id="${l.id}" class="px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer" style="background: linear-gradient(180deg, var(--color-gold-top), var(--color-gold-bottom)); color: var(--color-accent-ink);">Aprobar venta</button>` : ""}
+                  ${l.status !== "descartada" ? `<button type="button" data-lead-action="descartada" data-lead-id="${l.id}" class="px-3 py-1.5 rounded-lg border text-xs cursor-pointer" style="border-color: var(--color-rule); color: var(--color-muted);">Descartar</button>` : ""}
+                </div>
+              </div>
+            `;
+          }).join("")
+        : `<p class="p-3 rounded-xl border" style="border-color: var(--color-rule); color: var(--color-muted);">Sin solicitudes registradas todavía. Prueba eligiendo cualquier Kit.</p>`;
+
+      listBox.querySelectorAll("[data-lead-action]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const all = getStored("dhbr_leads", []);
+          const target = all.find((x) => x.id === btn.dataset.leadId);
+          if (target) target.status = btn.dataset.leadAction;
+          setStored("dhbr_leads", all);
+          renderAdminPanel();
+        });
+      });
+    }
+
+    // Interceptar botones de Kits / WhatsApp
+    document.querySelectorAll("[data-kit]").forEach((el) => {
+      el.addEventListener("click", (e) => {
+        e.preventDefault();
+        const kit = el.dataset.kit;
+        const price = Number(el.dataset.price || 0);
+        const priceTxt = price > 0 ? ` (${clp(price)})` : "";
+        const refTxt = activeRef ? ` [Ref: ${activeRef}]` : "";
+        const message = `Hola DHBR Digital, me interesa el ${kit}${priceTxt}.${refTxt}`;
+
+        const leads = getStored("dhbr_leads", []);
+        leads.push({
+          id: "L" + Date.now(),
+          kit,
+          price,
+          ref: activeRef || "DIRECTO",
+          status: "pendiente",
+          date: new Date().toLocaleTimeString("es-CL", { hour: "2-digit", minute: "2-digit" })
+        });
+        setStored("dhbr_leads", leads);
+
+        waToastKit.textContent = `${kit}${priceTxt}`;
+        waToastMsg.textContent = message;
+        waToastLink.href = `https://wa.me/${WA_PHONE}?text=${encodeURIComponent(message)}`;
+        waToast.hidden = false;
+      });
+    });
+
+    document.getElementById("ref-clear-btn").addEventListener("click", () => setActiveRef(""));
+    document.getElementById("wa-toast-close").addEventListener("click", () => { waToast.hidden = true; });
+    document.getElementById("wa-toast-admin").addEventListener("click", () => {
+      waToast.hidden = true;
+      renderAdminPanel();
+      adminModal.hidden = false;
+    });
+    document.getElementById("open-admin-demo").addEventListener("click", () => {
+      renderAdminPanel();
+      adminModal.hidden = false;
+    });
+    document.getElementById("close-admin-demo").addEventListener("click", () => { adminModal.hidden = true; });
+    document.getElementById("clear-leads-btn").addEventListener("click", () => {
+      setStored("dhbr_leads", []);
+      renderAdminPanel();
+    });
+    document.querySelectorAll(".sim-ref-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        setActiveRef(btn.dataset.simRef);
+        renderAdminPanel();
+      });
+    });
+
+    syncRefBadge();
+    if (urlParams.get("admin") === "1") {
+      renderAdminPanel();
+      adminModal.hidden = false;
+    }
+  </script>
+</body>
+</html>

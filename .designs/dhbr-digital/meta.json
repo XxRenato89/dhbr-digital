@@ -1,0 +1,36 @@
+{
+  "title": "DHBR Digital",
+  "version": 8,
+  "hallmarkTheme": "kiln + specimen",
+  "genre": "atmospheric",
+  "typography": {
+    "display": "Geist 300/400",
+    "body": "Geist"
+  },
+  "colorPalette": {
+    "base": "oklch(9% 0.006 75)",
+    "surface": "oklch(13.5% 0.008 75)",
+    "container": "oklch(18% 0.010 75)",
+    "highlight": "oklch(95% 0.010 85)",
+    "primary": "oklch(80% 0.140 82)",
+    "accent": "oklch(79% 0.014 80)"
+  },
+  "directions": [
+    "v1: Corridor + Masthead + Selector interactivo de servicios con precios reales + Bento de beneficios + FAQ animado",
+    "v2: Kiln oscuro + dorado enfocado solo en los 4 Kits de Presencia Digital, selector interactivo, comparativa y espacios de portafolio",
+    "v3: Specimen claro editorial (papel avena + tinta + Bodoni Moda) enfocado en los 4 Kits de Presencia Digital y tabla de doble filete",
+    "v4: Dark Bento Showcase inspirado en referencia Pinterest (oscuro + dorado con brillo radial, hero centrado + UI preview, bento 2-2-1, proceso 01/02/03, 4 Kits con Intermedio en dorado sólido y footer watermark)",
+    "v5: Fidelidad visual a referencia Pinterest (cápsula flotante con borde dorado, estrellitas y haces de luz en hero, dashboard mockup con curva dorada, cúpulas de luz en secciones, timeline Gantt, proceso abierto 01/02/03, degradado dorado metálico en Kit Intermedio y watermark inferior)",
+    "v6: Integración de íconos reales en dashboard, bento y kits, fotografías reales de Wikimedia Commons en portafolio con tratamiento Kiln y footer de 4 columnas con redes sociales y créditos",
+    "v7: prototipo de cierre por WhatsApp con codigo de vendedor (?ref=) y panel demo (?admin=1)",
+    "v8: luz dorada en capas fiel a la referencia Pinterest (cono, pilar sobre el panel, cupulas, grano), bordes con brillo degradado, Kit Intermedio metalico con anillo giratorio, iconos Simple Icons y Lucide, footer con resplandor tras la marca de agua; verificado en capturas a 1440, 768 y 375"
+  ],
+  "changes": {
+    "v8": [
+      "base.css importado en @layer base para que las utilidades de Tailwind ganen (arregla logos gigantes de v7)",
+      "hero mas corto: franja de sellos fuera del hero",
+      "copia de Kits recortada al presupuesto de 80 palabras por pantalla",
+      "Sloplint estatico y render: 0 FAIL, 0 REFLEX"
+    ]
+  }
+}

@@ -1,0 +1,99 @@
+:root {
+  /* Si el tema ya los define, se usan los suyos. */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+}
+
+/* ---------- Movimiento al hacer scroll (useScrollMotion.ts). Ocultos solo con JS: sin JS todo se ve. ---------- */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 40px, 0) scale(0.97);
+  filter: blur(10px);
+  transition: opacity 900ms var(--ease-out) var(--d, 0ms), transform 1100ms var(--ease-out) var(--d, 0ms), filter 900ms var(--ease-out) var(--d, 0ms);
+}
+.js [data-reveal="fade"] { transform: none; }
+.js [data-reveal="left"] { transform: translate3d(-64px, 0, 0); }
+.js [data-reveal="right"] { transform: translate3d(64px, 0, 0); }
+.js [data-reveal="zoom"] { transform: translate3d(0, 60px, 0) scale(0.9); }
+.js [data-reveal="tilt"] { transform: perspective(1100px) translate3d(0, 70px, 0) rotateX(24deg) scale(0.96); transform-origin: 50% 100%; }
+.js [data-reveal].is-in { opacity: 1; transform: none; filter: none; }
+/* Al terminar la entrada, el blur ya no hace falta (evita repintar al pasar el mouse). */
+.js [data-reveal].is-in.done { filter: none; transition: opacity 300ms var(--ease-out), transform 450ms var(--ease-out), rotate 500ms var(--ease-out), translate 420ms var(--ease-out), box-shadow var(--dur-short) var(--ease-out); }
+
+/* Títulos: cada línea sube desde detrás de una máscara. */
+.line { display: block; overflow: clip; padding-bottom: 0.1em; margin-bottom: -0.1em; }
+.line-inner { display: inline-block; }
+.js .line-inner { transform: translate3d(0, 110%, 0) rotate(2deg); transform-origin: 0 100%; transition: transform 1100ms var(--ease-out) calc(var(--d, 0ms) + 120ms); }
+.js .line-inner.line-2 { transition-delay: calc(var(--d, 0ms) + 240ms); }
+.js .is-in .line-inner, .js .is-in.line-inner { transform: none; }
+.js [data-reveal]:has(.line) { filter: none; }
+
+
+/* Trazos SVG que se dibujan al entrar (path con pathLength=1). */
+.js .draw { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1600ms var(--ease-out) calc(var(--d, 0ms) + 350ms); }
+.js .is-in .draw { stroke-dashoffset: 0; }
+.js .draw-dashed { opacity: 0; transition: opacity 900ms var(--ease-out) 900ms; }
+.js .is-in .draw-dashed { opacity: 1; }
+
+/* Barra de progreso de lectura. */
+.scroll-progress {
+  position: fixed; inset: 0 0 auto 0; height: 2px; z-index: 60; pointer-events: none;
+  transform-origin: 0 50%; transform: scaleX(var(--progress, 0));
+  background: linear-gradient(90deg, var(--color-accent), var(--color-accent));
+  box-shadow: 0 0 12px color-mix(in oklab, var(--color-accent) 45%, transparent);
+}
+
+/* Nav que se compacta y se oscurece al bajar. */
+.nav-capsule { transition: transform var(--dur-long) var(--ease-out); }
+.nav-capsule::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: -1;
+  background: var(--color-paper-2); opacity: 0; transition: opacity var(--dur-long) var(--ease-out);
+}
+.is-scrolled .nav-capsule { transform: scale(0.97); }
+.is-scrolled .nav-capsule::after { opacity: 0.55; }
+
+/* Parallax suave del mockup del hero. */
+[data-parallax] { translate: 0 var(--py, 0px); }
+
+/* Botón magnético (se suma al translateY del hover). */
+[data-magnetic] { translate: var(--tx, 0px) var(--ty, 0px); transition: translate 360ms var(--ease-out), transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out); }
+[data-magnetic] svg { transition: transform var(--dur-short) var(--ease-out); }
+[data-magnetic]:hover svg { transform: translateX(3px); }
+
+/* Luz que sigue al cursor dentro de la tarjeta. */
+.spot::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 1;
+  background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 0%), color-mix(in oklab, var(--color-accent) 14%, transparent), transparent 65%);
+  opacity: 0; transition: opacity var(--dur-long) var(--ease-out);
+}
+.spot:hover::after { opacity: 1; }
+.spot > * { position: relative; z-index: 2; }
+
+/* Fotos del portafolio: acercamiento leve al pasar. */
+.shot img { transition: transform 900ms var(--ease-out); }
+.shot:hover img { transform: scale(1.045); }
+
+/* Pilares: el laurel se abre un poco al pasar. */
+.pillar-item svg { transition: transform var(--dur-long) var(--ease-out); }
+.pillar-item:hover svg:first-child { transform: rotate(-8deg) translateX(-2px); }
+.pillar-item:hover svg:last-child { transform: scaleX(-1) rotate(-8deg) translateX(-2px); }
+
+/* FAQ: la tarjeta abierta se marca con borde dorado. */
+.faq-item { transition: transform var(--dur-short) var(--ease-out); }
+.faq-item:has([aria-expanded="true"])::before { background: linear-gradient(90deg, var(--color-rule) 0%, color-mix(in oklab, var(--color-accent) 45%, transparent) 50%, var(--color-rule) 100%); }
+
+/* Toque: todo botón y enlace con forma de botón se hunde un poco al presionar. */
+button:active:not(:disabled):not(.step-num) { transform: scale(0.985); }
+
+@media (prefers-reduced-motion: reduce) {
+  /* Reducir movimiento: sin desplazamientos ni blur, solo un desvanecido suave. */
+  .js [data-reveal] { transform: none; filter: none; transition: opacity 700ms ease var(--d, 0ms); }
+  .js .line-inner { transform: none; transition: none; }
+  .js .draw { stroke-dashoffset: 0; transition: none; }
+  .js .draw-dashed { opacity: 1; transition: none; }
+  .shot:hover { translate: none; }
+  .scroll-progress { display: none; }
+  .shot:hover img, .pillar-item:hover svg { transform: none; }
+  .is-scrolled .nav-capsule { transform: none; }
+}

@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DHBR Digital: Kits de Presencia Digital</title>
+  <meta name="description" content="Kits de Presencia Digital de DHBR Digital: redes sociales, Google Maps, WhatsApp Business, web profesional y tienda online en pago único." />
+  <link rel="preconnect" href="https://api.fontshare.com" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://api.fontshare.com/v2/css?f[]=boska@500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <script type="application/json" id="forja-tweaks">[
+    { "label": "Color dorado", "var": "--color-accent", "type": "color", "value": "#e5b54f" },
+    { "label": "Radio de tarjetas", "var": "--radius-card", "type": "range", "min": 8, "max": 32, "unit": "px", "value": "24px" },
+    { "label": "Espacio entre secciones", "var": "--section-gap", "type": "range", "min": 72, "max": 144, "unit": "px", "value": "96px" },
+    { "label": "Postura de hero", "attr": "data-hero", "var": "data-hero", "type": "select", "options": ["index", "split", "stage"], "value": "index" }
+  ]</script>
+  <style>
+/* Hallmark · shape: Split Studio · genre: atmospheric · theme: Kiln (deal 2/3, seed digital-agency-dark-gold-a376·e5e27c86·2026-11-24·r0) · job: hire · draw: 8de032
+ * hero: Index · nav: slab · footer: letter close · imagery: product slots · signature: golden hairline and warm night glass · kiln: ember-gold
+ * axes: dark/high-contrast-serif/warm · posture: full-palette · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · weakest: R5, replaced generic services with 4 real Kits + honest portfolio slots */
+@import url("./tokens.css");
+@import url("./base.css");
+
+:root {
+  color-scheme: dark;
+  --color-paper: oklch(13% 0.008 260);
+  --color-paper-2: oklch(17.5% 0.010 260);
+  --color-paper-3: oklch(22% 0.012 260);
+  --color-ink: oklch(95% 0.006 260);
+  --color-ink-2: oklch(82% 0.012 260);
+  --color-muted: oklch(68% 0.015 260);
+  --color-rule: oklch(96% 0.008 260 / 0.12);
+  --color-accent: oklch(78% 0.140 80);
+  --color-accent-ink: oklch(14% 0.010 260);
+  --color-accent-ink-2: oklch(18% 0.015 260);
+  --color-accent-tint: oklch(78% 0.140 80 / 0.12);
+  --color-glass: oklch(14% 0.010 260 / 0.84);
+  --color-scrim: oklch(10% 0.008 260 / 0.85);
+  --color-scrim-mid: oklch(10% 0.008 260 / 0.15);
+  --color-focus: oklch(84% 0.130 85);
+  --color-band: oklch(10% 0.006 260);
+  --color-band-ink: oklch(95% 0.006 260);
+  --palette-base: var(--color-paper);
+  --palette-surface: var(--color-paper-2);
+  --palette-container: var(--color-paper-3);
+  --palette-highlight: var(--color-ink);
+  --palette-primary: var(--color-accent);
+  --palette-detail: var(--color-accent);
+  --palette-accent: var(--color-ink-2);
+  --font-display: "Boska", "Iowan Old Style", Georgia, serif;
+  --font-body: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-outlier: "Geist Mono", ui-monospace, monospace;
+  --radius-card: 24px;
+  --section-gap: 96px;
+  --tracking-display: -0.01em;
+}
+html, body { overflow-x: clip; }
+[hidden] { display: none !important; }
+button:disabled, input:disabled, select:disabled, textarea:disabled { opacity: 0.5; cursor: not-allowed; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
+  </style>
+</head>
+<body class="min-h-dvh antialiased" style="background: var(--color-paper); color: var(--color-ink); font-family: var(--font-body);">
+
+  <!-- Slab Nav -->
+  <header class="w-full border-b" style="background: var(--color-paper-2); border-color: var(--color-rule);">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-16 h-20 flex items-center justify-between gap-4">
+      <a href="#inicio" class="flex items-center gap-3 no-underline shrink-0" data-slot="brand-logo" data-label="Logo oficial DHBR Digital en alta calidad">
+        <span class="w-10 h-10 rounded-xl flex items-center justify-center border" style="background: var(--color-paper-3); border-color: var(--color-rule); color: var(--color-accent);">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <rect x="4" y="4" width="16" height="16" rx="3" />
+            <path d="M8 15L11.5 9.5L14 13L16.5 9" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </span>
+        <span class="text-base font-semibold" style="color: var(--color-ink);">DHBR Digital</span>
+      </a>
+
+      <nav aria-label="Navegación principal" class="hidden md:flex items-center gap-7 text-sm" style="color: var(--color-ink-2);">
+        <a href="#kits" class="hover:opacity-80 transition-opacity duration-200">Kits y precios</a>
+        <a href="#comparativa" class="hover:opacity-80 transition-opacity duration-200">Comparativa</a>
+        <a href="#portafolio" class="hover:opacity-80 transition-opacity duration-200">Portafolio</a>
+        <a href="#contacto" class="hover:opacity-80 transition-opacity duration-200">Contacto</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="#contacto" class="hidden sm:inline-flex items-center justify-center min-h-[44px] px-5 rounded-full text-sm font-medium transition-transform duration-200 active:scale-[0.98]" style="background: var(--color-accent); color: var(--color-accent-ink);">
+          Cotizar kit
+        </a>
+        <button id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menú" class="md:hidden w-11 h-11 rounded-xl flex items-center justify-center border" style="border-color: var(--color-rule); color: var(--color-ink);">
+          <svg id="icon-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" />
+          </svg>
+          <svg id="icon-close" hidden width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M6 6l12 12M18 6l-12 12" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-menu" hidden class="md:hidden border-t px-4 py-4 flex flex-col gap-3 text-sm" style="border-color: var(--color-rule); background: var(--color-paper-2);">
+      <a href="#kits" class="py-2">Kits y precios</a>
+      <a href="#comparativa" class="py-2">Comparativa</a>
+      <a href="#portafolio" class="py-2">Portafolio</a>
+      <a href="#contacto" class="py-2 font-medium" style="color: var(--color-accent);">Cotizar kit por WhatsApp</a>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <!-- Hero Index (Oscuro + Dorado) -->
+    <section class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-16 pt-10 sm:pt-14 pb-12 sm:pb-16">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        <div class="lg:col-span-7">
+          <h1 class="text-4xl sm:text-5xl lg:text-[64px] font-medium leading-[1.06] pb-4" style="font-family: var(--font-display); letter-spacing: var(--tracking-display); color: var(--color-ink);">
+            Tu negocio visible con un kit
+          </h1>
+          <p class="text-base sm:text-lg leading-relaxed max-w-xl pb-7" style="color: var(--color-ink-2);">
+            Redes, Google Maps, WhatsApp Business y web lista en pago único.
+          </p>
+          <div class="flex flex-nowrap sm:flex-wrap items-center gap-2.5 sm:gap-3">
+            <a href="#kits" class="inline-flex items-center justify-center min-h-[48px] px-5 sm:px-7 rounded-full text-sm sm:text-base font-medium whitespace-nowrap transition-transform duration-200 active:scale-[0.98]" style="background: var(--color-accent); color: var(--color-accent-ink);">
+              Ver los 4 kits
+            </a>
+            <a href="#contacto" class="inline-flex items-center justify-center min-h-[48px] px-5 sm:px-7 rounded-full text-sm sm:text-base font-medium border whitespace-nowrap transition-opacity duration-200 hover:opacity-85" style="border-color: var(--color-rule); color: var(--color-ink); background: var(--color-paper-2);">
+              Hablar por WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <!-- Índice vivo de los 4 Kits en el Hero -->
+        <div class="lg:col-span-5 border p-5 sm:p-6" style="background: var(--color-paper-2); border-color: var(--color-rule); border-radius: var(--radius-card);">
+          <div class="flex items-center justify-between pb-4 border-b" style="border-color: var(--color-rule);">
+            <span class="text-sm font-medium" style="color: var(--color-ink-2);">Kits de Presencia Digital</span>
+            <span class="text-sm" style="color: var(--color-accent); font-family: var(--font-outlier);">Pago único CLP</span>
+          </div>
+          <ul class="divide-y" style="border-color: var(--color-rule);">
+            <li class="py-3.5 flex items-center justify-between gap-4">
+              <div>
+                <p class="text-base font-medium" style="color: var(--color-ink);">Kit Básico</p>
+                <p class="text-sm" style="color: var(--color-muted);">2 redes, Google Maps y WhatsApp</p>
+              </div>
+              <span class="text-base font-semibold tabular-nums" style="color: var(--color-ink); font-family: var(--font-outlier);">$130.000</span>
+            </li>
+            <li class="py-3.5 flex items-center justify-between gap-4">
+              <div>
+                <p class="text-base font-medium" style="color: var(--color-accent);">Kit Intermedio (Estrella)</p>
+                <p class="text-sm" style="color: var(--color-ink-2);">Web 4 secciones, 3 redes y Maps</p>
+              </div>
+              <span class="text-base font-semibold tabular-nums" style="color: var(--color-accent); font-family: var(--font-outlier);">$290.000</span>
+            </li>
+            <li class="py-3.5 flex items-center justify-between gap-4">
+              <div>
+                <p class="text-base font-medium" style="color: var(--color-ink);">Kit Full</p>
+                <p class="text-sm" style="color: var(--color-muted);">Web 8 secciones, todas las redes y kit gráfico</p>
+              </div>
+              <span class="text-base font-semibold tabular-nums" style="color: var(--color-ink); font-family: var(--font-outlier);">$550.000</span>
+            </li>
+            <li class="pt-3.5 flex items-center justify-between gap-4">
+              <div>
+                <p class="text-base font-medium" style="color: var(--color-ink);">Kit Full + Tienda Online</p>
+                <p class="text-sm" style="color: var(--color-muted);">Carrito, Webpay, Mercado Pago y envíos</p>
+              </div>
+              <span class="text-base font-semibold tabular-nums" style="color: var(--color-ink); font-family: var(--font-outlier);">$800.000</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Selector interactivo de Kits (Detalle completo) -->
+    <section id="kits" class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-16" style="padding-top: calc(var(--section-gap) * 0.5); padding-bottom: calc(var(--section-gap) * 0.5);">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8">
+        <div>
+          <h2 class="text-3xl sm:text-4xl lg:text-[48px] font-medium leading-[1.08] pb-2" style="font-family: var(--font-display); letter-spacing: var(--tracking-display); color: var(--color-ink);">
+            Elige el kit según tu etapa
+          </h2>
+          <p class="text-base" style="color: var(--color-ink-2);">
+            Sin mensualidades escondidas. Selecciona un kit para revisar sus entregables exactos.
+          </p>
+        </div>
+      </div>
+
+      <!-- Tabs de selección -->
+      <div role="tablist" aria-label="Selector de Kits" class="grid grid-cols-2 lg:grid-cols-4 gap-3 pb-6">
+        <button type="button" role="tab" aria-selected="false" data-kit-tab="basico" class="kit-tab text-left p-4 border transition-colors duration-200 cursor-pointer" style="border-radius: 16px; background: var(--color-paper-2); border-color: var(--color-rule);">
+          <span class="block text-sm font-medium pb-1" style="color: var(--color-muted);">Presencia Inicial</span>
+          <span class="block text-lg font-semibold pb-1" style="color: var(--color-ink);">Kit Básico</span>
+          <span class="block text-base tabular-nums" style="color: var(--color-accent); font-family: var(--font-outlier);">$130.000 CLP</span>
+        </button>
+
+        <button type="button" role="tab" aria-selected="true" data-kit-tab="intermedio" class="kit-tab text-left p-4 border transition-colors duration-200 cursor-pointer" style="border-radius: 16px; background: var(--color-accent-tint); border-color: var(--color-accent);">
+          <span class="block text-sm font-medium pb-1" style="color: var(--color-accent);">Opción estrella</span>
+          <span class="block text-lg font-semibold pb-1" style="color: var(--color-ink);">Kit Intermedio</span>
+          <span class="block text-base tabular-nums" style="color: var(--color-ink); font-family: var(--font-outlier);">$290.000 CLP</span>
+        </button>
+
+        <button type="button" role="tab" aria-selected="false" data-kit-tab="full" class="kit-tab text-left p-4 border transition-colors duration-200 cursor-pointer" style="border-radius: 16px; background: var(--color-paper-2); border-color: var(--color-rule);">
+          <span class="block text-sm font-medium pb-1" style="color: var(--color-muted);">Presencia Total</span>
+          <span class="block text-lg font-semibold pb-1" style="color: var(--color-ink);">Kit Full</span>
+          <span class="block text-base tabular-nums" style="color: var(--color-accent); font-family: var(--font-outlier);">$550.000 CLP</span>
+        </button>
+
+        <button type="button" role="tab" aria-selected="false" data-kit-tab="tienda" class="kit-tab text-left p-4 border transition-colors duration-200 cursor-pointer" style="border-radius: 16px; background: var(--color-paper-2); border-color: var(--color-rule);">
+          <span class="block text-sm font-medium pb-1" style="color: var(--color-muted);">Vende desde tu web</span>
+          <span class="block text-lg font-semibold pb-1" style="color: var(--color-ink);">Full + Tienda</span>
+          <span class="block text-base tabular-nums" style="color: var(--color-accent); font-family: var(--font-outlier);">$800.000 CLP</span>
+        </button>
+      </div>
+
+      <!-- Panel de detalle dinámico -->
+      <div id="kit-detail-panel" class="grid grid-cols-1 lg:grid-cols-12 gap-6 border p-6 sm:p-8" style="background: var(--color-paper-2); border-color: var(--color-rule); border-radius: var(--radius-card);">
+        <div class="lg:col-span-5 flex flex-col justify-between gap-6">
+          <div>
+            <span id="kit-badge" class="inline-block text-sm font-medium pb-2" style="color: var(--color-accent);">Opción estrella para locales</span>
+            <h3 id="kit-title" class="text-2xl sm:text-3xl font-medium pb-3" style="font-family: var(--font-display); color: var(--color-ink);">Kit Intermedio: Negocio Digital</h3>
+            <p id="kit-desc" class="text-base leading-relaxed pb-5" style="color: var(--color-ink-2);">
+              Pensado para negocios que quieren aparecer en Google, tener su propia web profesional y conectar todas sus redes en un solo flujo.
+            </p>
+            <div class="flex items-baseline gap-2">
+              <span id="kit-price" class="text-3xl sm:text-4xl font-semibold tabular-nums" style="color: var(--color-accent); font-family: var(--font-outlier);">$290.000</span>
+              <span class="text-sm" style="color: var(--color-muted);">CLP pago único</span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-3">
+            <a id="kit-cta" href="#contacto" class="inline-flex items-center justify-center min-h-[48px] px-6 rounded-full text-sm font-medium transition-transform duration-200 active:scale-[0.98]" style="background: var(--color-accent); color: var(--color-accent-ink);">
+              Solicitar Kit Intermedio
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 border-t lg:border-t-0 lg:border-l pt-6 lg:pt-0 lg:pl-8" style="border-color: var(--color-rule);">
+          <p class="text-sm font-medium pb-4" style="color: var(--color-ink-2);">Qué incluye este kit:</p>
+          <ul id="kit-deliverables" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-sm sm:text-base" style="color: var(--color-ink);">
+            <li class="flex items-start gap-2.5">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="shrink-0 mt-0.5" style="color: var(--color-accent);" aria-hidden="true"><path d="M5 12l5 5L20 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>Página Web Profesional de hasta 4 secciones adaptada a celular</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="shrink-0 mt-0.5" style="color: var(--color-accent);" aria-hidden="true"><path d="M5 12l5 5L20 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>Formulario de contacto y botón directo a WhatsApp</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="shrink-0 mt-0.5" style="color: var(--color-accent);" aria-hidden="true"><path d="M5 12l5 5L20 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>Apertura y diseño de hasta 3 redes (Instagram, Facebook y TikTok)</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="shrink-0 mt-0.5" style="color: var(--color-accent);" aria-hidden="true"><path d="M5 12l5 5L20 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>Google Perfil de Empresa (Google Maps) + links cruzados hacia la web</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="shrink-0 mt-0.5" style="color: var(--color-accent);" aria-hidden="true"><path d="M5 12l5 5L20 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>SEO inicial básico y certificado SSL activo</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Comparativa clara en tabla -->
+    <section id="comparativa" class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-16" style="padding-top: calc(var(--section-gap) * 0.5); padding-bottom: calc(var(--section-gap) * 0.5);">
+      <h2 class="text-3xl sm:text-4xl font-medium leading-[1.1] pb-6" style="font-family: var(--font-display); color: var(--color-ink);">
+        Comparativa rápida de entregables
+      </h2>
+      <div class="overflow-x-auto border" style="border-color: var(--color-rule); border-radius: var(--radius-card); background: var(--color-paper-2);">
+        <table class="w-full text-left border-collapse text-sm sm:text-base">
+          <thead>
+            <tr class="border-b" style="border-color: var(--color-rule); color: var(--color-ink-2);">
+              <th class="py-4 px-5 font-medium">Entregable</th>
+              <th class="py-4 px-5 font-medium">Básico</th>
+              <th class="py-4 px-5 font-medium" style="color: var(--color-accent);">Intermedio</th>
+              <th class="py-4 px-5 font-medium">Full</th>
+              <th class="py-4 px-5 font-medium">Full + Tienda</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y" style="border-color: var(--color-rule); color: var(--color-ink);">
+            <tr>
+              <td class="py-3.5 px-5" style="color: var(--color-ink-2);">Inversión única</td>
+              <td class="py-3.5 px-5 tabular-nums font-medium" style="font-family: var(--font-outlier);">$130.000</td>
+              <td class="py-3.5 px-5 tabular-nums font-semibold" style="color: var(--color-accent); font-family: var(--font-outlier);">$290.000</td>
+              <td class="py-3.5 px-5 tabular-nums font-medium" style="font-family: var(--font-outlier);">$550.000</td>
+              <td class="py-3.5 px-5 tabular-nums font-medium" style="font-family: var(--font-outlier);">$800.000</td>
+            </tr>
+            <tr>
+              <td class="py-3.5 px-5" style="color: var(--color-ink-2);">Sitio web</td>
+              <td class="py-3.5 px-5" style="color: var(--color-muted);">No incluye</td>
+              <td class="py-3.5 px-5">Hasta 4 secciones</td>
+              <td class="py-3.5 px-5">Hasta 8 secciones</td>
+              <td class="py-3.5 px-5">Tienda Online completa</td>
+            </tr>
+            <tr>
+              <td class="py-3.5 px-5" style="color: var(--color-ink-2);">Redes sociales</td>
+              <td class="py-3.5 px-5">2 redes</td>
+              <td class="py-3.5 px-5">3 redes</td>
+              <td class="py-3.5 px-5">Todas + catálogo WA</td>
+              <td class="py-3.5 px-5">Todas + catálogo WA</td>
+            </tr>
+            <tr>
+              <td class="py-3.5 px-5" style="color: var(--color-ink-2);">Google Maps y enlaces</td>
+              <td class="py-3.5 px-5">Incluido</td>
+              <td class="py-3.5 px-5">Incluido + web</td>
+              <td class="py-3.5 px-5">Ecosistema completo</td>
+              <td class="py-3.5 px-5">Ecosistema completo</td>
+            </tr>
+            <tr>
+              <td class="py-3.5 px-5" style="color: var(--color-ink-2);">Kit gráfico editable</td>
+              <td class="py-3.5 px-5">3 plantillas</td>
+              <td class="py-3.5 px-5" style="color: var(--color-muted);">Base de marca</td>
+              <td class="py-3.5 px-5">Logo/paleta + 6 plantillas</td>
+              <td class="py-3.5 px-5">Logo/paleta + 6 plantillas</td>
+            </tr>
+            <tr>
+              <td class="py-3.5 px-5" style="color: var(--color-ink-2);">Pagos online y envíos</td>
+              <td class="py-3.5 px-5" style="color: var(--color-muted);">No</td>
+              <td class="py-3.5 px-5" style="color: var(--color-muted);">No</td>
+              <td class="py-3.5 px-5" style="color: var(--color-muted);">Pixel Meta/Google</td>
+              <td class="py-3.5 px-5">Webpay / MP / Flow</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Portafolio (espacios honestos para capturas reales) -->
+    <section id="portafolio" class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-16" style="padding-top: calc(var(--section-gap) * 0.5); padding-bottom: calc(var(--section-gap) * 0.5);">
+      <div class="pb-8">
+        <h2 class="text-3xl sm:text-4xl font-medium leading-[1.1] pb-2" style="font-family: var(--font-display); color: var(--color-ink);">
+          Proyectos recientes de DHBR Digital
+        </h2>
+        <p class="text-base" style="color: var(--color-ink-2);">
+          Espacios preparados para insertar las capturas reales de tu portafolio en la siguiente iteración.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <article class="border p-5 flex flex-col gap-4" style="background: var(--color-paper-2); border-color: var(--color-rule); border-radius: var(--radius-card);">
+          <div data-slot="portfolio-1" data-label="Captura de proyecto real 1 (pendiente de entrega)" class="aspect-[16/10] w-full rounded-xl border border-dashed flex items-center justify-center p-4 text-center text-sm" style="border-color: var(--color-rule); background: var(--color-paper-3); color: var(--color-muted);">
+            Espacio reservado para captura real de proyecto 1
+          </div>
+          <div>
+            <h3 class="text-lg font-medium pb-1" style="color: var(--color-ink);">Proyecto web real 1</h3>
+            <p class="text-sm" style="color: var(--color-ink-2);">Se completará con el rubro, enlace y kit aplicado.</p>
+          </div>
+        </article>
+
+        <article class="border p-5 flex flex-col gap-4" style="background: var(--color-paper-2); border-color: var(--color-rule); border-radius: var(--radius-card);">
+          <div data-slot="portfolio-2" data-label="Captura de proyecto real 2 (pendiente de entrega)" class="aspect-[16/10] w-full rounded-xl border border-dashed flex items-center justify-center p-4 text-center text-sm" style="border-color: var(--color-rule); background: var(--color-paper-3); color: var(--color-muted);">
+            Espacio reservado para captura real de proyecto 2
+          </div>
+          <div>
+            <h3 class="text-lg font-medium pb-1" style="color: var(--color-ink);">Proyecto web real 2</h3>
+            <p class="text-sm" style="color: var(--color-ink-2);">Se completará con el rubro, enlace y kit aplicado.</p>
+          </div>
+        </article>
+
+        <article class="border p-5 flex flex-col gap-4" style="background: var(--color-paper-2); border-color: var(--color-rule); border-radius: var(--radius-card);">
+          <div data-slot="portfolio-3" data-label="Captura de proyecto real 3 (pendiente de entrega)" class="aspect-[16/10] w-full rounded-xl border border-dashed flex items-center justify-center p-4 text-center text-sm" style="border-color: var(--color-rule); background: var(--color-paper-3); color: var(--color-muted);">
+            Espacio reservado para captura real de proyecto 3
+          </div>
+          <div>
+            <h3 class="text-lg font-medium pb-1" style="color: var(--color-ink);">Proyecto web real 3</h3>
+            <p class="text-sm" style="color: var(--color-ink-2);">Se completará con el rubro, enlace y kit aplicado.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Cierre directo: WhatsApp y Correo -->
+    <section id="contacto" class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-16" style="padding-top: calc(var(--section-gap) * 0.4); padding-bottom: calc(var(--section-gap) * 0.8);">
+      <div class="border p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center" style="background: var(--color-paper-2); border-color: var(--color-rule); border-radius: var(--radius-card);">
+        <div class="lg:col-span-7">
+          <h2 class="text-3xl sm:text-4xl font-medium leading-[1.1] pb-3" style="font-family: var(--font-display); color: var(--color-ink);">
+            Partamos con tu Kit de Presencia Digital
+          </h2>
+          <p class="text-base leading-relaxed" style="color: var(--color-ink-2);">
+            Escríbenos directamente para revisar qué kit calza mejor con tu negocio y coordinar los accesos iniciales.
+          </p>
+        </div>
+        <div class="lg:col-span-5 flex flex-col gap-3">
+          <div class="p-4 rounded-xl border flex items-center justify-between gap-4" style="background: var(--color-paper-3); border-color: var(--color-rule);">
+            <div>
+              <span class="block text-sm" style="color: var(--color-muted);">WhatsApp directo</span>
+              <span class="text-base font-medium" style="color: var(--color-ink);">Número real pendiente de insertar</span>
+            </div>
+            <span class="text-sm font-medium px-3 py-1.5 rounded-full" style="background: var(--color-accent); color: var(--color-accent-ink);">WhatsApp</span>
+          </div>
+          <div class="p-4 rounded-xl border flex items-center justify-between gap-4" style="background: var(--color-paper-3); border-color: var(--color-rule);">
+            <div>
+              <span class="block text-sm" style="color: var(--color-muted);">Correo comercial</span>
+              <span class="text-base font-medium" style="color: var(--color-ink);">Correo real pendiente de insertar</span>
+            </div>
+            <span class="text-sm font-medium" style="color: var(--color-accent);">Correo</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer full-bleed -->
+  <footer class="w-full border-t" style="background: var(--color-band); border-color: var(--color-rule); color: var(--color-band-ink);">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-16 py-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-sm" style="color: var(--color-muted);">
+      <div>
+        <span class="font-semibold" style="color: var(--color-ink);">DHBR Digital</span>
+        <span class="pl-3">Kits de Presencia Digital en Chile</span>
+      </div>
+      <div class="flex flex-wrap gap-6">
+        <a href="#kits" class="hover:opacity-80">Kits</a>
+        <a href="#comparativa" class="hover:opacity-80">Comparativa</a>
+        <a href="#portafolio" class="hover:opacity-80">Portafolio</a>
+        <a href="#contacto" class="hover:opacity-80">Contacto</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const KITS = {
+      basico: {
+        badge: "Ideal para negocios sin presencia digital",
+        title: "Kit Básico: Presencia Inicial",
+        desc: "Deja tu negocio visible desde el primer día con tus primeras redes configuradas, ficha en Google Maps y enlace directo a WhatsApp.",
+        price: "$130.000",
+        cta: "Solicitar Kit Básico",
+        items: [
+          "Apertura y personalización de 2 redes (Instagram y Facebook: bio, perfil y portada)",
+          "Creación y optimización de Google Perfil de Empresa (Google Maps)",
+          "Enlace directo a WhatsApp Business en todos los perfiles",
+          "3 plantillas editables base para tus primeras publicaciones"
+        ]
+      },
+      intermedio: {
+        badge: "Opción estrella para locales",
+        title: "Kit Intermedio: Negocio Digital",
+        desc: "Pensado para negocios que quieren aparecer en Google, tener su propia web profesional y conectar todas sus redes en un solo flujo.",
+        price: "$290.000",
+        cta: "Solicitar Kit Intermedio",
+        items: [
+          "Página Web Profesional de hasta 4 secciones adaptada a celular",
+          "Formulario de contacto y botón directo a WhatsApp",
+          "Apertura y diseño de hasta 3 redes (Instagram, Facebook y TikTok)",
+          "Google Perfil de Empresa (Google Maps) + links cruzados hacia la web",
+          "SEO inicial básico y certificado SSL activo"
+        ]
+      },
+      full: {
+        badge: "Presencia Total",
+        title: "Kit Full: Presencia Total",
+        desc: "Ecosistema digital completo con sitio corporativo o de conversión, todas las redes activas y kit gráfico listo para publicar.",
+        price: "$550.000",
+        cta: "Solicitar Kit Full",
+        items: [
+          "Sitio Web Corporativo o de Marketing (hasta 8 secciones, pixel Meta/Google y correos corporativos)",
+          "Apertura y diseño de todas las redes (Instagram, Facebook, TikTok, WhatsApp Business con catálogo y Google Maps)",
+          "Ecosistema completo de links cruzados hacia la web",
+          "Kit gráfico inicial (ajuste de logo/paleta + 6 plantillas editables para feed e historias)"
+        ]
+      },
+      tienda: {
+        badge: "Vende desde tu web",
+        title: "Kit Full + Tienda Online",
+        desc: "Todo el ecosistema del Kit Full sumando una Tienda Online completa lista para cobrar por internet y gestionar pedidos.",
+        price: "$800.000",
+        cta: "Solicitar Kit Full + Tienda",
+        items: [
+          "Tienda Online completa con carrito de compras y gestión de pedidos y envíos",
+          "Integración de pagos con Webpay, Mercado Pago o Flow",
+          "Todas las redes configuradas (Instagram, Facebook, TikTok, WhatsApp con catálogo y Google Maps)",
+          "Kit gráfico inicial (ajuste de logo/paleta + 6 plantillas editables)"
+        ]
+      }
+    };
+
+    const tabs = document.querySelectorAll("[data-kit-tab]");
+    const badgeEl = document.getElementById("kit-badge");
+    const titleEl = document.getElementById("kit-title");
+    const descEl = document.getElementById("kit-desc");
+    const priceEl = document.getElementById("kit-price");
+    const ctaEl = document.getElementById("kit-cta");
+    const listEl = document.getElementById("kit-deliverables");
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const key = tab.getAttribute("data-kit-tab");
+        const data = KITS[key];
+        if (!data) return;
+
+        tabs.forEach((t) => {
+          const active = t === tab;
+          t.setAttribute("aria-selected", active ? "true" : "false");
+          t.style.background = active ? "var(--color-accent-tint)" : "var(--color-paper-2)";
+          t.style.borderColor = active ? "var(--color-accent)" : "var(--color-rule)";
+        });
+
+        badgeEl.textContent = data.badge;
+        titleEl.textContent = data.title;
+        descEl.textContent = data.desc;
+        priceEl.textContent = data.price;
+        ctaEl.textContent = data.cta;
+
+        listEl.innerHTML = data.items.map((item) => `
+          <li class="flex items-start gap-2.5">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="shrink-0 mt-0.5" style="color: var(--color-accent);" aria-hidden="true"><path d="M5 12l5 5L20 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>${item}</span>
+          </li>
+        `).join("");
+      });
+    });
+
+    const menuToggle = document.getElementById("menu-toggle");
+    const mobileMenu = document.getElementById("mobile-menu");
+    const iconOpen = document.getElementById("icon-open");
+    const iconClose = document.getElementById("icon-close");
+    if (menuToggle && mobileMenu) {
+      menuToggle.addEventListener("click", () => {
+        const isOpen = !mobileMenu.hasAttribute("hidden");
+        if (isOpen) {
+          mobileMenu.setAttribute("hidden", "");
+          iconOpen.removeAttribute("hidden");
+          iconClose.setAttribute("hidden", "");
+          menuToggle.setAttribute("aria-expanded", "false");
+        } else {
+          mobileMenu.removeAttribute("hidden");
+          iconOpen.setAttribute("hidden", "");
+          iconClose.removeAttribute("hidden");
+          menuToggle.setAttribute("aria-expanded", "true");
+        }
+      });
+    }
+  </script>
+</body>
+</html>

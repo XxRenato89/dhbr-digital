@@ -1,0 +1,658 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DHBR Digital: Diseño y Desarrollo Web</title>
+  <meta name="description" content="DHBR Digital: diseño y desarrollo de páginas web profesionales, sitios corporativos, tiendas online y sistemas a medida." />
+  <link rel="preconnect" href="https://api.fontshare.com" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://api.fontshare.com/v2/css?f[]=boska@500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <script type="application/json" id="forja-tweaks">[
+    { "label": "Color dorado", "var": "--color-accent", "type": "color", "value": "#e5b54f" },
+    { "label": "Radio de tarjetas", "var": "--radius-card", "type": "range", "min": 8, "max": 32, "unit": "px", "value": "24px" },
+    { "label": "Espacio entre secciones", "var": "--section-gap", "type": "range", "min": 88, "max": 168, "unit": "px", "value": "128px" },
+    { "label": "Postura de hero", "attr": "data-hero", "var": "data-hero", "type": "select", "options": ["corridor", "stage", "settled"], "value": "corridor" }
+  ]</script>
+  <style>
+/* Hallmark · shape: Conversational FAQ · genre: atmospheric · theme: Kiln (deal 2/3, seed digital-agency-dark-gold-a376·e5e27c86·2026-11-24·r0) · job: hire · draw: f5deea
+ * hero: Corridor · nav: masthead · footer: index columns · imagery: photographs · signature: golden hairline and warm night glass · kiln: ember-gold
+ * axes: dark/high-contrast-serif/warm · posture: full-palette · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H5 E4 S5 R5 V5 · weakest: E4, kept copy concise and direct */
+@import url("./tokens.css");
+@import url("./base.css");
+
+:root {
+  color-scheme: dark;
+  --color-paper: oklch(13% 0.008 260);
+  --color-paper-2: oklch(17.5% 0.010 260);
+  --color-paper-3: oklch(22% 0.012 260);
+  --color-ink: oklch(95% 0.006 260);
+  --color-ink-2: oklch(82% 0.012 260);
+  --color-muted: oklch(68% 0.015 260);
+  --color-rule: oklch(96% 0.008 260 / 0.12);
+  --color-accent: oklch(78% 0.140 80);
+  --color-accent-ink: oklch(14% 0.010 260);
+  --color-accent-ink-2: oklch(18% 0.015 260);
+  --color-accent-tint: oklch(14% 0.010 260 / 0.14);
+  --color-glass: oklch(14% 0.010 260 / 0.84);
+  --color-scrim: oklch(10% 0.008 260 / 0.85);
+  --color-scrim-mid: oklch(10% 0.008 260 / 0.15);
+  --color-focus: oklch(84% 0.130 85);
+  --color-band: oklch(10% 0.006 260);
+  --color-band-ink: oklch(95% 0.006 260);
+  --palette-base: var(--color-paper);
+  --palette-surface: var(--color-paper-2);
+  --palette-container: var(--color-paper-3);
+  --palette-highlight: var(--color-ink);
+  --palette-primary: var(--color-accent);
+  --palette-detail: var(--color-accent);
+  --palette-accent: var(--color-ink-2);
+  --font-display: "Boska", "Iowan Old Style", Georgia, serif;
+  --font-body: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --radius-card: 24px;
+  --section-gap: 128px;
+  --tracking-display: -0.01em;
+}
+button:disabled, input:disabled, select:disabled, textarea:disabled { opacity: 0.5; cursor: not-allowed; }
+  </style>
+</head>
+<body class="min-h-dvh antialiased" style="background: var(--color-paper); color: var(--color-ink); font-family: var(--font-body);">
+
+  <!-- Masthead -->
+  <header class="w-full border-b" style="border-color: var(--color-rule);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-16 h-20 flex items-center justify-between gap-4">
+      <a href="#inicio" class="flex items-center gap-3 no-underline shrink-0">
+        <span class="w-9 h-9 rounded-xl flex items-center justify-center border" style="background: var(--color-paper-2); border-color: var(--color-rule); color: var(--color-accent);">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M4 17L10 7L15 14L20 6" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="20" cy="6" r="1.5" fill="currentColor" />
+          </svg>
+        </span>
+        <span class="text-base font-semibold" style="color: var(--color-ink);">DHBR Digital</span>
+      </a>
+
+      <nav aria-label="Navegación principal" class="hidden md:flex items-center gap-7 text-sm" style="color: var(--color-ink-2);">
+        <a href="#servicios" class="hover:opacity-80 transition-opacity duration-200">Servicios</a>
+        <a href="#beneficios" class="hover:opacity-80 transition-opacity duration-200">Enfoque</a>
+        <a href="#preguntas" class="hover:opacity-80 transition-opacity duration-200">Preguntas</a>
+        <a href="#contacto" class="hover:opacity-80 transition-opacity duration-200">Contacto</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="#contacto" class="inline-flex items-center justify-center min-h-[44px] px-5 rounded-full text-sm font-medium transition-transform duration-200 active:scale-[0.98]" style="background: var(--color-accent); color: var(--color-accent-ink);">
+          Cotizar proyecto
+        </a>
+        <button id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menú" class="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-xl border" style="border-color: var(--color-rule); background: var(--color-paper-2); color: var(--color-ink);">
+          <svg id="icon-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" />
+          </svg>
+          <svg id="icon-close" hidden width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M6 6l12 12M18 6l-12 12" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" hidden class="md:hidden border-t px-4 py-5" style="border-color: var(--color-rule); background: var(--color-paper-2);">
+      <div class="flex flex-col gap-3 text-base" style="color: var(--color-ink);">
+        <a href="#servicios" class="py-2">Servicios</a>
+        <a href="#beneficios" class="py-2">Enfoque</a>
+        <a href="#preguntas" class="py-2">Preguntas</a>
+        <a href="#contacto" class="py-2">Contacto</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <!-- Hero Corridor -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-16 pt-10 pb-16 lg:pt-14 lg:pb-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        <div class="lg:col-span-7 py-2 lg:py-4">
+          <p class="text-sm font-medium pb-4" style="color: var(--color-accent);">
+            Tu socio digital para crecer
+          </p>
+          <h1 class="text-4xl sm:text-5xl lg:text-[4.25rem] leading-[1.06] pb-4" style="font-family: var(--font-display); color: var(--color-ink);">
+            Soluciones digitales que impulsan tu negocio
+          </h1>
+          <p class="text-base sm:text-lg leading-relaxed max-w-xl pb-8" style="color: var(--color-ink-2);">
+            Diseñamos y desarrollamos sitios web, tiendas online y sistemas a medida.
+          </p>
+
+          <div class="flex flex-nowrap sm:flex-wrap items-center gap-2.5 sm:gap-3">
+            <a href="#contacto" class="inline-flex items-center justify-center min-h-[48px] px-5 sm:px-7 rounded-full text-sm sm:text-base font-medium whitespace-nowrap transition-transform duration-200 active:scale-[0.98]" style="background: var(--color-accent); color: var(--color-accent-ink);">
+              Solicitar cotización
+            </a>
+            <a href="#servicios" class="inline-flex items-center justify-center min-h-[48px] px-5 sm:px-7 rounded-full text-sm sm:text-base font-medium whitespace-nowrap border transition-transform duration-200 active:scale-[0.98]" style="border-color: var(--color-rule); color: var(--color-ink); background: var(--color-paper-2);">
+              Explorar servicios
+            </a>
+          </div>
+
+          <div class="pt-10 mt-10 border-t grid grid-cols-3 gap-4 sm:gap-8" style="border-color: var(--color-rule);">
+            <div>
+              <p class="text-sm font-medium pb-1" style="color: var(--color-ink);">Innovación</p>
+              <p class="text-sm" style="color: var(--color-muted);">Arquitectura actual</p>
+            </div>
+            <div>
+              <p class="text-sm font-medium pb-1" style="color: var(--color-ink);">Diseño</p>
+              <p class="text-sm" style="color: var(--color-muted);">Identidad a medida</p>
+            </div>
+            <div>
+              <p class="text-sm font-medium pb-1" style="color: var(--color-ink);">Resultados</p>
+              <p class="text-sm" style="color: var(--color-muted);">Foco en conversión</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div data-slot="hero" class="relative z-0 aspect-[4/4] sm:aspect-[4/5] w-full border" style="border-radius: var(--radius-card); border-color: var(--color-rule); box-shadow: var(--shadow-card);">
+            <img
+              src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Exterior_view_of_the_illuminated_facade_of_Maison_Herm%C3%A8s%2C_Ginza%2C_Tokyo%2C_Japan.jpg/1280px-Exterior_view_of_the_illuminated_facade_of_Maison_Herm%C3%A8s%2C_Ginza%2C_Tokyo%2C_Japan.jpg"
+              srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Exterior_view_of_the_illuminated_facade_of_Maison_Herm%C3%A8s%2C_Ginza%2C_Tokyo%2C_Japan.jpg/960px-Exterior_view_of_the_illuminated_facade_of_Maison_Herm%C3%A8s%2C_Ginza%2C_Tokyo%2C_Japan.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Exterior_view_of_the_illuminated_facade_of_Maison_Herm%C3%A8s%2C_Ginza%2C_Tokyo%2C_Japan.jpg/1280px-Exterior_view_of_the_illuminated_facade_of_Maison_Herm%C3%A8s%2C_Ginza%2C_Tokyo%2C_Japan.jpg 1280w"
+              sizes="(max-width: 1024px) 100vw, 42vw"
+              width="5396"
+              height="3597"
+              alt="Fachada de vidrio iluminada con luz cálida dorada en la noche"
+            />
+            <div data-keep class="absolute inset-0 z-10 pointer-events-none" style="background: linear-gradient(to top, var(--color-scrim) 0%, var(--color-scrim-mid) 55%, transparent 100%);"></div>
+
+            <div data-keep class="absolute top-3 left-3 sm:top-5 sm:left-5 z-20 px-3.5 py-2 rounded-2xl border backdrop-blur-md" style="background: var(--color-glass); border-color: var(--color-rule);">
+              <p class="text-xs font-medium" style="color: var(--color-accent);">Modalidad agencia</p>
+              <p class="text-sm font-medium" style="color: var(--color-ink);">Web + Marca + Ventas</p>
+            </div>
+
+            <div data-keep class="absolute bottom-3 left-3 right-3 sm:bottom-5 sm:left-5 sm:right-5 z-20 p-4 rounded-2xl border backdrop-blur-md" style="background: var(--color-glass); border-color: var(--color-rule);">
+              <div class="flex items-center justify-between gap-3">
+                <div>
+                  <p class="text-xs pb-0.5" style="color: var(--color-muted);">Qué hacemos</p>
+                  <p class="text-sm font-medium" style="color: var(--color-ink);">5 líneas de desarrollo web</p>
+                </div>
+                <span class="num text-sm font-semibold px-3 py-1 rounded-full" style="background: var(--color-accent); color: var(--color-accent-ink);">
+                  Desde $150.000
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Servicios y Precios -->
+    <section id="servicios" class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-16 pb-20 lg:pb-28">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-10">
+        <div>
+          <p class="text-sm font-medium pb-2" style="color: var(--color-accent);">Catálogo de servicios</p>
+          <h2 class="text-3xl sm:text-5xl" style="font-family: var(--font-display); color: var(--color-ink);">
+            Qué hacemos por tu marca
+          </h2>
+        </div>
+        <p class="text-base max-w-md" style="color: var(--color-ink-2);">
+          Selecciona una solución para revisar su alcance, entregables e inversión referencial en pesos chilenos.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Lista interactiva -->
+        <div class="lg:col-span-7 flex flex-col gap-3" role="tablist" aria-label="Servicios de DHBR Digital">
+          <button type="button" role="tab" aria-selected="true" data-service="profesional" class="service-tab text-left w-full p-5 sm:p-6 rounded-2xl border transition-transform duration-200 active:scale-[0.99] flex items-center justify-between gap-4" style="background: var(--color-paper-2); border-color: var(--color-accent);">
+            <div class="flex items-center gap-4">
+              <span class="w-11 h-11 rounded-xl flex items-center justify-center shrink-0 border" style="background: var(--color-paper-3); border-color: var(--color-rule); color: var(--color-accent);">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="14" rx="2" />
+                  <path d="M8 21h8M12 18v3M9 9l-2 2 2 2M15 9l2 2-2 2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+              <div>
+                <h3 class="text-lg sm:text-xl pb-1" style="color: var(--color-ink);">Páginas Web Profesionales</h3>
+                <p class="text-sm" style="color: var(--color-muted);">Diseño moderno y a tu medida.</p>
+              </div>
+            </div>
+            <span class="num text-sm sm:text-base font-medium shrink-0" style="color: var(--color-accent);">$160.000 a $240.000</span>
+          </button>
+
+          <button type="button" role="tab" aria-selected="false" data-service="corporativo" class="service-tab text-left w-full p-5 sm:p-6 rounded-2xl border transition-transform duration-200 active:scale-[0.99] flex items-center justify-between gap-4" style="background: var(--color-paper-2); border-color: var(--color-rule);">
+            <div class="flex items-center gap-4">
+              <span class="w-11 h-11 rounded-xl flex items-center justify-center shrink-0 border" style="background: var(--color-paper-3); border-color: var(--color-rule); color: var(--color-accent);">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
+                </svg>
+              </span>
+              <div>
+                <h3 class="text-lg sm:text-xl pb-1" style="color: var(--color-ink);">Sitios Web Corporativos</h3>
+                <p class="text-sm" style="color: var(--color-muted);">Potencia tu marca en internet.</p>
+              </div>
+            </div>
+            <span class="num text-sm sm:text-base font-medium shrink-0" style="color: var(--color-ink-2);">$350.000 a $500.000</span>
+          </button>
+
+          <button type="button" role="tab" aria-selected="false" data-service="tienda" class="service-tab text-left w-full p-5 sm:p-6 rounded-2xl border transition-transform duration-200 active:scale-[0.99] flex items-center justify-between gap-4" style="background: var(--color-paper-2); border-color: var(--color-rule);">
+            <div class="flex items-center gap-4">
+              <span class="w-11 h-11 rounded-xl flex items-center justify-center shrink-0 border" style="background: var(--color-paper-3); border-color: var(--color-rule); color: var(--color-accent);">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                  <path d="M6 6h15l-1.5 9h-12z" stroke-linejoin="round" />
+                  <path d="M6 6L5 3H2" stroke-linecap="round" />
+                  <circle cx="9" cy="20" r="1.5" />
+                  <circle cx="18" cy="20" r="1.5" />
+                </svg>
+              </span>
+              <div>
+                <h3 class="text-lg sm:text-xl pb-1" style="color: var(--color-ink);">Tiendas Online</h3>
+                <p class="text-sm" style="color: var(--color-muted);">Vende en línea de forma segura.</p>
+              </div>
+            </div>
+            <span class="num text-sm sm:text-base font-medium shrink-0" style="color: var(--color-ink-2);">$550.000 a $800.000</span>
+          </button>
+
+          <button type="button" role="tab" aria-selected="false" data-service="marketing" class="service-tab text-left w-full p-5 sm:p-6 rounded-2xl border transition-transform duration-200 active:scale-[0.99] flex items-center justify-between gap-4" style="background: var(--color-paper-2); border-color: var(--color-rule);">
+            <div class="flex items-center gap-4">
+              <span class="w-11 h-11 rounded-xl flex items-center justify-center shrink-0 border" style="background: var(--color-paper-3); border-color: var(--color-rule); color: var(--color-accent);">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                  <path d="M4 19h16M6 16v-4M11 16V9M16 16V6" stroke-linecap="round" />
+                  <path d="M6 10l5-4 4 2 4-4" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+              <div>
+                <h3 class="text-lg sm:text-xl pb-1" style="color: var(--color-ink);">Web de Marketing</h3>
+                <p class="text-sm" style="color: var(--color-muted);">Atrae más clientes y haz crecer tu negocio.</p>
+              </div>
+            </div>
+            <span class="num text-sm sm:text-base font-medium shrink-0" style="color: var(--color-ink-2);">$150.000 a $230.000</span>
+          </button>
+
+          <button type="button" role="tab" aria-selected="false" data-service="custom" class="service-tab text-left w-full p-5 sm:p-6 rounded-2xl border transition-transform duration-200 active:scale-[0.99] flex items-center justify-between gap-4" style="background: var(--color-paper-2); border-color: var(--color-rule);">
+            <div class="flex items-center gap-4">
+              <span class="w-11 h-11 rounded-xl flex items-center justify-center shrink-0 border" style="background: var(--color-paper-3); border-color: var(--color-rule); color: var(--color-accent);">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                  <circle cx="12" cy="12" r="3" />
+                  <path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1" stroke-linecap="round" />
+                </svg>
+              </span>
+              <div>
+                <h3 class="text-lg sm:text-xl pb-1" style="color: var(--color-ink);">Desarrollo Web Personalizado</h3>
+                <p class="text-sm" style="color: var(--color-muted);">Soluciones a medida para tus ideas.</p>
+              </div>
+            </div>
+            <span class="num text-sm sm:text-base font-medium shrink-0" style="color: var(--color-ink-2);">Desde $800.000</span>
+          </button>
+        </div>
+
+        <!-- Panel de detalle -->
+        <div class="lg:col-span-5 p-6 sm:p-8 border sticky top-8" style="border-radius: var(--radius-card); background: var(--color-paper-2); border-color: var(--color-rule);">
+          <p id="detail-tag" class="text-sm font-medium pb-2" style="color: var(--color-accent);">Detalle del servicio</p>
+          <h3 id="detail-title" class="text-2xl sm:text-3xl pb-3" style="font-family: var(--font-display); color: var(--color-ink);">
+            Páginas Web Profesionales
+          </h3>
+          <p id="detail-price" class="num text-xl font-semibold pb-4" style="color: var(--color-accent);">
+            $160.000 a $240.000 CLP
+          </p>
+          <p id="detail-desc" class="text-base leading-relaxed pb-6" style="color: var(--color-ink-2);">
+            Presencia digital clara y adaptable a celular para presentar tus servicios, generar confianza y recibir consultas directas por WhatsApp o formulario.
+          </p>
+          <ul id="detail-list" class="flex flex-col gap-3 pb-8 text-sm" style="color: var(--color-ink);">
+            <li class="flex items-start gap-2.5">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="shrink-0 mt-0.5" style="color: var(--color-accent);" aria-hidden="true"><path d="M5 12l5 5L20 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>Diseño responsivo adaptado a escritorio y móvil</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="shrink-0 mt-0.5" style="color: var(--color-accent);" aria-hidden="true"><path d="M5 12l5 5L20 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>Integración directa con WhatsApp y formulario de contacto</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="shrink-0 mt-0.5" style="color: var(--color-accent);" aria-hidden="true"><path d="M5 12l5 5L20 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>Estructura SEO base y certificado SSL</span>
+            </li>
+          </ul>
+          <a href="#contacto" class="w-full inline-flex items-center justify-center min-h-[48px] px-6 rounded-full text-sm font-medium transition-transform duration-200 active:scale-[0.98]" style="background: var(--color-accent); color: var(--color-accent-ink);">
+            Cotizar esta solución
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Beneficios / Bento -->
+    <section id="beneficios" class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-16 pb-20 lg:pb-28">
+      <div class="pb-10">
+        <p class="text-sm font-medium pb-2" style="color: var(--color-accent);">Por qué elegirnos</p>
+        <h2 class="text-3xl sm:text-5xl" style="font-family: var(--font-display); color: var(--color-ink);">
+          Lleva tu negocio al mundo digital
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="p-6 sm:p-8 border flex flex-col justify-between gap-6" style="border-radius: var(--radius-card); background: var(--color-paper-2); border-color: var(--color-rule);">
+          <span class="w-12 h-12 rounded-2xl flex items-center justify-center border" style="background: var(--color-paper-3); border-color: var(--color-rule); color: var(--color-accent);">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+              <path d="M4 14l8-8 8 8" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M12 6v14" stroke-linecap="round" />
+            </svg>
+          </span>
+          <div>
+            <h3 class="text-xl pb-2" style="color: var(--color-ink);">Mayor Visibilidad</h3>
+            <p class="text-sm leading-relaxed" style="color: var(--color-ink-2);">
+              Tu empresa presente en buscadores, redes y dispositivos móviles con carga rápida y estructura clara.
+            </p>
+          </div>
+        </div>
+
+        <div class="p-6 sm:p-8 border flex flex-col justify-between gap-6" style="border-radius: var(--radius-card); background: var(--color-paper-2); border-color: var(--color-rule);">
+          <span class="w-12 h-12 rounded-2xl flex items-center justify-center border" style="background: var(--color-paper-3); border-color: var(--color-rule); color: var(--color-accent);">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+              <path d="M16 11c1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3 1.34 3 3 3zM8 11c1.66 0 3-1.34 3-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zM8 13c-2.67 0-6 1.34-6 4v2h12v-2c0-2.66-3.33-4-6-4zM16 13c-.33 0-.69.02-1.06.06 1.24.9 2.06 2.13 2.06 3.94v2h5v-2c0-2.66-3.33-4-6-4z" />
+            </svg>
+          </span>
+          <div>
+            <h3 class="text-xl pb-2" style="color: var(--color-ink);">Más Clientes</h3>
+            <p class="text-sm leading-relaxed" style="color: var(--color-ink-2);">
+              Recorridos pensados para convertir visitas en mensajes directos, reservas o compras seguras.
+            </p>
+          </div>
+        </div>
+
+        <div class="p-6 sm:p-8 border flex flex-col justify-between gap-6" style="border-radius: var(--radius-card); background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink);">
+          <span class="w-12 h-12 rounded-2xl flex items-center justify-center" style="background: var(--color-accent-tint); color: var(--color-accent-ink);">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M4 18l5-5 4 3 7-8" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M15 8h5v5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+          <div>
+            <h3 class="text-xl pb-2" style="color: var(--color-accent-ink);">Tu Negocio Crece</h3>
+            <p class="text-sm leading-relaxed" style="color: var(--color-accent-ink-2);">
+              Escalabilidad real para sumar catálogo, automatizaciones o integraciones cuando tu operación lo pida.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Preguntas frecuentes -->
+    <section id="preguntas" class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-16 pb-20 lg:pb-28">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+        <div class="lg:col-span-5">
+          <p class="text-sm font-medium pb-2" style="color: var(--color-accent);">Preguntas frecuentes</p>
+          <h2 class="text-3xl sm:text-5xl pb-4" style="font-family: var(--font-display); color: var(--color-ink);">
+            Respuestas claras antes de partir
+          </h2>
+          <p class="text-base" style="color: var(--color-ink-2);">
+            Todo lo que necesitas saber sobre tiempos, modalidad de trabajo y cómo iniciamos tu proyecto web.
+          </p>
+        </div>
+
+        <div class="lg:col-span-7 flex flex-col gap-3">
+          <div class="faq-item border rounded-2xl overflow-hidden" style="background: var(--color-paper-2); border-color: var(--color-rule);">
+            <button type="button" aria-expanded="false" class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4">
+              <span class="text-base font-medium" style="color: var(--color-ink);">¿Cómo definimos qué tipo de web necesita mi negocio?</span>
+              <svg class="faq-icon shrink-0 transition-transform duration-200" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="color: var(--color-accent);" aria-hidden="true">
+                <path d="M12 5v14M5 12h14" stroke-linecap="round" />
+              </svg>
+            </button>
+            <div class="faq-panel grid grid-rows-[0fr] opacity-0 transition-[grid-template-rows,opacity] duration-200">
+              <div class="overflow-hidden">
+                <p class="px-6 pb-5 text-sm leading-relaxed" style="color: var(--color-ink-2);">
+                  Revisamos tu rubro, objetivo principal y presupuesto referencial en una reunión breve. Con eso recomendamos entre página profesional, sitio corporativo, tienda online, landing de marketing o desarrollo a medida.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item border rounded-2xl overflow-hidden" style="background: var(--color-paper-2); border-color: var(--color-rule);">
+            <button type="button" aria-expanded="false" class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4">
+              <span class="text-base font-medium" style="color: var(--color-ink);">¿Las páginas funcionan bien en celulares?</span>
+              <svg class="faq-icon shrink-0 transition-transform duration-200" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="color: var(--color-accent);" aria-hidden="true">
+                <path d="M12 5v14M5 12h14" stroke-linecap="round" />
+              </svg>
+            </button>
+            <div class="faq-panel grid grid-rows-[0fr] opacity-0 transition-[grid-template-rows,opacity] duration-200">
+              <div class="overflow-hidden">
+                <p class="px-6 pb-5 text-sm leading-relaxed" style="color: var(--color-ink-2);">
+                  Sí. Cada proyecto se diseña primero para pantalla móvil y escritorio, cuidando botones táctiles cómodos, lectura nítida y carga rápida.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item border rounded-2xl overflow-hidden" style="background: var(--color-paper-2); border-color: var(--color-rule);">
+            <button type="button" aria-expanded="false" class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4">
+              <span class="text-base font-medium" style="color: var(--color-ink);">¿Puedo partir con algo base y escalar después?</span>
+              <svg class="faq-icon shrink-0 transition-transform duration-200" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="color: var(--color-accent);" aria-hidden="true">
+                <path d="M12 5v14M5 12h14" stroke-linecap="round" />
+              </svg>
+            </button>
+            <div class="faq-panel grid grid-rows-[0fr] opacity-0 transition-[grid-template-rows,opacity] duration-200">
+              <div class="overflow-hidden">
+                <p class="px-6 pb-5 text-sm leading-relaxed" style="color: var(--color-ink-2);">
+                  Sí. Puedes comenzar con una web profesional o de marketing e incorporar tienda online, pasarelas de pago o módulos personalizados a medida que crezca tu demanda.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cierre / Contacto -->
+    <section id="contacto" class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-16 pb-20 lg:pb-28">
+      <div class="p-8 sm:p-12 border grid grid-cols-1 lg:grid-cols-12 gap-8 items-center" style="border-radius: var(--radius-card); background: var(--color-paper-2); border-color: var(--color-rule);">
+        <div class="lg:col-span-7">
+          <p class="text-sm font-medium pb-2" style="color: var(--color-accent);">Hablemos de tu proyecto</p>
+          <h2 class="text-3xl sm:text-5xl pb-4" style="font-family: var(--font-display); color: var(--color-ink);">
+            Cuéntanos qué quieres construir
+          </h2>
+          <p class="text-base max-w-xl" style="color: var(--color-ink-2);">
+            Escríbenos con el tipo de sitio que buscas y te enviamos una propuesta clara con alcance y plazos.
+          </p>
+        </div>
+
+        <form class="lg:col-span-5 flex flex-col gap-3" data-endpoint="">
+          <div>
+            <label for="contact-name" class="block text-sm font-medium pb-1.5" style="color: var(--color-ink-2);">Nombre o negocio</label>
+            <input id="contact-name" type="text" placeholder="Ej. Taller Los Robles" class="w-full min-h-[46px] px-4 rounded-xl border text-sm" style="background: var(--color-paper); border-color: var(--color-rule); color: var(--color-ink);" />
+          </div>
+          <div>
+            <label for="contact-service" class="block text-sm font-medium pb-1.5" style="color: var(--color-ink-2);">Servicio de interés</label>
+            <select id="contact-service" class="w-full min-h-[46px] px-4 rounded-xl border text-sm" style="background: var(--color-paper); border-color: var(--color-rule); color: var(--color-ink);">
+              <option>Páginas Web Profesionales</option>
+              <option>Sitios Web Corporativos</option>
+              <option>Tiendas Online</option>
+              <option>Web de Marketing</option>
+              <option>Desarrollo Web Personalizado</option>
+            </select>
+          </div>
+          <button type="submit" class="mt-2 min-h-[48px] px-6 rounded-full text-sm font-medium transition-transform duration-200 active:scale-[0.98]" style="background: var(--color-accent); color: var(--color-accent-ink);">
+            Enviar consulta
+          </button>
+          <p id="form-note" class="text-xs" style="color: var(--color-muted);">
+            Prototipo visual: conecta un endpoint o enlace directo a WhatsApp al pasar a producción.
+          </p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer full-bleed -->
+  <footer class="w-full border-t" style="background: var(--color-band); color: var(--color-band-ink); border-color: var(--color-rule);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-16 py-14">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b" style="border-color: var(--color-rule);">
+        <div>
+          <p class="text-lg font-semibold pb-2" style="color: var(--color-ink);">DHBR Digital</p>
+          <p class="text-sm pb-4 max-w-xs" style="color: var(--color-muted);">
+            Diseñamos, desarrollamos y potenciamos soluciones digitales para empresas y emprendimientos.
+          </p>
+          <div class="flex items-center gap-3">
+            <a href="https://www.instagram.com/digitalizamostupyme.cl" target="_blank" rel="noopener noreferrer" aria-label="Instagram de DHBR Digital" class="w-10 h-10 rounded-full border flex items-center justify-center hover:opacity-80 transition-opacity duration-200" style="border-color: var(--color-rule); color: var(--color-ink);">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <p class="text-sm font-medium pb-3" style="color: var(--color-ink);">Exploración</p>
+          <ul class="flex flex-col gap-2 text-sm" style="color: var(--color-muted);">
+            <li><a href="#servicios">Servicios y precios</a></li>
+            <li><a href="#beneficios">Beneficios</a></li>
+            <li><a href="#preguntas">Preguntas frecuentes</a></li>
+            <li><a href="#contacto">Cotizar proyecto</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="text-sm font-medium pb-3" style="color: var(--color-ink);">Modalidad y contacto</p>
+          <p class="text-sm pb-3" style="color: var(--color-muted);">
+            Atención remota y desarrollo a medida en Chile.
+          </p>
+          <a href="#contacto" class="inline-flex items-center justify-center min-h-[42px] px-5 rounded-full text-sm font-medium border" style="border-color: var(--color-accent); color: var(--color-accent);">
+            Iniciar conversación
+          </a>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs" style="color: var(--color-muted);">
+        <p>DHBR Digital: Innovación, diseño y resultados.</p>
+        <p>Photographs: <a href="https://commons.wikimedia.org/wiki/File:Exterior_view_of_the_illuminated_facade_of_Maison_Herm%C3%A8s,_Ginza,_Tokyo,_Japan.jpg" target="_blank" rel="noopener noreferrer">Basile Morin</a> (CC BY-SA 4.0, Wikimedia Commons)</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const servicesData = {
+      profesional: {
+        title: "Páginas Web Profesionales",
+        price: "$160.000 – $240.000 CLP",
+        desc: "Presencia digital clara y adaptable a celular para presentar tus servicios, generar confianza y recibir consultas directas por WhatsApp o formulario.",
+        bullets: [
+          "Diseño responsivo adaptado a escritorio y móvil",
+          "Integración directa con WhatsApp y formulario de contacto",
+          "Estructura SEO base y certificado SSL"
+        ]
+      },
+      corporativo: {
+        title: "Sitios Web Corporativos",
+        price: "$350.000 – $500.000 CLP",
+        desc: "Sitio completo multi-sección para empresas que necesitan proyectar solidez, mostrar trayectoria, equipo, casos y captar clientes B2B.",
+        bullets: [
+          "Arquitectura de información por áreas y servicios",
+          "Identidad visual alineada a tu marca corporativa",
+          "Optimización de velocidad y posicionamiento inicial"
+        ]
+      },
+      tienda: {
+        title: "Tiendas Online",
+        price: "$550.000 – $800.000 CLP",
+        desc: "Comercio electrónico listo para vender en línea con catálogo autoadministrable, carrito de compras y medios de pago seguros.",
+        bullets: [
+          "Catálogo por categorías, variantes y stock",
+          "Integración de pasarela de pagos y envíos",
+          "Panel para gestionar pedidos y clientes"
+        ]
+      },
+      marketing: {
+        title: "Web de Marketing",
+        price: "$150.000 – $230.000 CLP",
+        desc: "Página de aterrizaje enfocada en campañas de anuncios para convertir tráfico en prospectos y ventas concretas.",
+        bullets: [
+          "Mensaje directo orientado a conversión",
+          "Medición de clics y eventos para campañas",
+          "Carga rápida para mejorar rendimiento de pauta"
+        ]
+      },
+      custom: {
+        title: "Desarrollo Web Personalizado",
+        price: "Desde $800.000 CLP",
+        desc: "Plataformas, sistemas internos, reservas o integraciones a medida diseñadas según los flujos reales de tu operación.",
+        bullets: [
+          "Levantamiento técnico y arquitectura a medida",
+          "Bases de datos, roles de usuario e integraciones API",
+          "Acompañamiento técnico y evolución continua"
+        ]
+      }
+    };
+
+    const tabs = document.querySelectorAll(".service-tab");
+    const detailTitle = document.getElementById("detail-title");
+    const detailPrice = document.getElementById("detail-price");
+    const detailDesc = document.getElementById("detail-desc");
+    const detailList = document.getElementById("detail-list");
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const key = tab.dataset.service;
+        const item = servicesData[key];
+        if (!item) return;
+
+        tabs.forEach((t) => {
+          const active = t === tab;
+          t.setAttribute("aria-selected", String(active));
+          t.style.borderColor = active ? "var(--color-accent)" : "var(--color-rule)";
+          const priceSpan = t.querySelector(".num");
+          if (priceSpan) priceSpan.style.color = active ? "var(--color-accent)" : "var(--color-ink-2)";
+        });
+
+        detailTitle.textContent = item.title;
+        detailPrice.textContent = item.price;
+        detailDesc.textContent = item.desc;
+        detailList.innerHTML = item.bullets.map((b) => (
+          `<li class="flex items-start gap-2.5"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="shrink-0 mt-0.5" style="color: var(--color-accent);" aria-hidden="true"><path d="M5 12l5 5L20 7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>${b}</span></li>`
+        )).join("");
+      });
+    });
+
+    document.querySelectorAll(".faq-trigger").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const item = btn.closest(".faq-item");
+        const panel = item.querySelector(".faq-panel");
+        const icon = btn.querySelector(".faq-icon");
+        const open = btn.getAttribute("aria-expanded") === "true";
+        btn.setAttribute("aria-expanded", String(!open));
+        if (!open) {
+          panel.classList.remove("grid-rows-[0fr]", "opacity-0");
+          panel.classList.add("grid-rows-[1fr]", "opacity-100");
+          icon.style.transform = "rotate(45deg)";
+        } else {
+          panel.classList.remove("grid-rows-[1fr]", "opacity-100");
+          panel.classList.add("grid-rows-[0fr]", "opacity-0");
+          icon.style.transform = "rotate(0deg)";
+        }
+      });
+    });
+
+    const menuToggle = document.getElementById("menu-toggle");
+    const mobileMenu = document.getElementById("mobile-menu");
+    const iconOpen = document.getElementById("icon-open");
+    const iconClose = document.getElementById("icon-close");
+    if (menuToggle && mobileMenu) {
+      menuToggle.addEventListener("click", () => {
+        const isHidden = mobileMenu.hasAttribute("hidden");
+        if (isHidden) {
+          mobileMenu.removeAttribute("hidden");
+          iconOpen.setAttribute("hidden", "");
+          iconClose.removeAttribute("hidden");
+          menuToggle.setAttribute("aria-expanded", "true");
+        } else {
+          mobileMenu.setAttribute("hidden", "");
+          iconClose.setAttribute("hidden", "");
+          iconOpen.removeAttribute("hidden");
+          menuToggle.setAttribute("aria-expanded", "false");
+        }
+      });
+    }
+
+    document.querySelector("form[data-endpoint]")?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const note = document.getElementById("form-note");
+      if (note) note.textContent = "Este es un prototipo visual: conecta tu WhatsApp o backend en producción.";
+    });
+  </script>
+  <script>
+    window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
+    document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });
+  </script>
+</body>
+</html>
