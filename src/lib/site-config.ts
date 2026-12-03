@@ -93,7 +93,7 @@ export function cleanRef(val: string | null | undefined): string {
     .slice(0, 20);
 }
 
-const WA_PHONE = (process.env.NEXT_PUBLIC_WA_PHONE || "56962519933").replace(/\D/g, "");
+const WA_PHONE = (process.env.NEXT_PUBLIC_WA_PHONE || "56947307960").replace(/\D/g, "");
 
 /** "56962519933" -> "+56 9 6251 9933": el número mostrado sale del mismo que usa el enlace. */
 export function formatChileanMobile(digits: string): string {
