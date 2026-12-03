@@ -780,6 +780,19 @@ export default function LandingClient() {
         </div>
       )}
 
+      {/* Botón flotante de WhatsApp */}
+      {!waToast && (
+        <a
+          href={`https://wa.me/${SITE_CONTACT.waPhone}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Escribir por WhatsApp"
+          className="fixed bottom-4 right-4 z-40 w-13 h-13 rounded-full btn-gold flex items-center justify-center shadow-lg transition-transform hover:scale-105"
+        >
+          <WhatsAppIcon size={24} />
+        </a>
+      )}
+
       {/* Aviso de WhatsApp tras registrar solicitud */}
       {waToast && (
         <div role="status" className="fixed bottom-4 right-4 z-50 max-w-sm w-[calc(100vw-2rem)] p-4 rounded-2xl nav-capsule rim rim-gold flex flex-col gap-3" style={{ color: "var(--color-ink)" }}>
