@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 64" fill="none">
+  <rect x="4" y="14" width="36" height="36" rx="10" fill="#0F3D3B"/>
+  <path d="M13 36l3-9h12l3 9M14 36h16M16.5 39a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3ZM27.5 39a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="50" y="38" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#0F3D3B" letter-spacing="-0.4">ArriendoMiAutoYa</text>
+</svg>

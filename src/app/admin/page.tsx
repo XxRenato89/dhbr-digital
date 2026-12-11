@@ -524,7 +524,7 @@ export default function AdminPage() {
             {busy === "commissions" ? "Guardando..." : "Guardar comisiones"}
           </button>
         </div>
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
           {KITS.map((k) => (
             <label key={k.name} className="p-3.5 rounded-2xl rim flex flex-col gap-1 text-xs" style={{ background: "var(--color-paper-2)" }}>
               <span style={{ color: "var(--color-muted)" }}>{k.name}</span>

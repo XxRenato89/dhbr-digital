@@ -2,13 +2,15 @@ export type KitId =
   | "Kit Básico"
   | "Kit Intermedio"
   | "Kit Full"
-  | "Full + Tienda Online";
+  | "Tienda Física"
+  | "Tienda Digital";
 
 export interface KitDefinition {
   name: KitId;
   shortName: string;
   tagline: string;
   price: number;
+  priceSuffix?: string;
   defaultCommission: number;
   featured?: boolean;
   highlightBorder?: boolean;
@@ -23,10 +25,10 @@ export const KITS: KitDefinition[] = [
     price: 130000,
     defaultCommission: 15000,
     features: [
-      "Instagram y Facebook configurados",
-      "Google Perfil de Empresa (Maps)",
-      "Enlace directo a WhatsApp Business",
-      "3 plantillas editables base",
+      "Instagram y Facebook optimizados",
+      "Ficha en Google Maps verificada",
+      "Botón directo a WhatsApp Business",
+      "3 plantillas editables para tus redes",
     ],
   },
   {
@@ -37,10 +39,10 @@ export const KITS: KitDefinition[] = [
     defaultCommission: 35000,
     featured: true,
     features: [
-      "Web profesional (hasta 4 secciones)",
-      "Hasta 3 redes (IG, FB y TikTok)",
-      "Google Maps y enlaces a la web",
-      "SEO inicial básico y SSL",
+      "Sitio web profesional (hasta 4 secciones)",
+      "Hasta 3 redes sociales (IG, FB y TikTok)",
+      "Google Maps conectado a tu sitio web",
+      "Posicionamiento SEO inicial y certificado SSL",
     ],
   },
   {
@@ -51,23 +53,37 @@ export const KITS: KitDefinition[] = [
     defaultCommission: 65000,
     highlightBorder: true,
     features: [
-      "Web corporativa (hasta 8 secciones)",
-      "Todas las redes + WhatsApp catálogo",
-      "Ecosistema de enlaces cruzados",
-      "Kit gráfico inicial + 6 plantillas",
+      "Sitio web corporativo (hasta 8 secciones)",
+      "Redes sociales completas + catálogo en WhatsApp",
+      "Ecosistema completo de enlaces y conversión",
+      "Identidad visual base + 6 plantillas editables",
     ],
   },
   {
-    name: "Full + Tienda Online",
-    shortName: "Full + Tienda Online",
-    tagline: "Venta directa online",
-    price: 800000,
-    defaultCommission: 95000,
+    name: "Tienda Física",
+    shortName: "Tienda Física",
+    tagline: "Presencia local con catálogo",
+    price: 490000,
+    defaultCommission: 55000,
     features: [
-      "Todo lo del Kit Full",
-      "Tienda online con carrito de compras",
-      "Webpay, Mercado Pago o Flow",
-      "Gestión de pedidos y envíos",
+      "Catálogo web de productos (sin pasarela de pago)",
+      "Google Maps con horarios y ubicación exacta",
+      "Pedidos y consultas directos a tu WhatsApp",
+      "Optimización para búsquedas locales y reseñas",
+    ],
+  },
+  {
+    name: "Tienda Digital",
+    shortName: "Tienda Digital",
+    tagline: "Venta directa online",
+    price: 690000,
+    priceSuffix: "+",
+    defaultCommission: 85000,
+    features: [
+      "Carrito de compras y catálogo autoadministrable",
+      "Pagos online con Webpay, Mercado Pago o Flow",
+      "Panel de gestión de pedidos, stock y envíos",
+      "Capacitación de uso y entrega 100% a tu nombre",
     ],
   },
 ];

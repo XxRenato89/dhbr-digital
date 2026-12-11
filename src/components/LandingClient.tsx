@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type React from "react";
 import { useScrollMotion } from "./useScrollMotion";
 import { ScrollTilt3D, Tilt3D } from "./Motion3D";
@@ -61,8 +61,8 @@ const FAQS = [
     a: "Sí. Te entregamos los accesos de tu web, Google Maps, redes y plantillas.",
   },
   {
-    q: "¿Qué incluye la tienda online?",
-    a: "Carrito, pago con Webpay, Mercado Pago o Flow, pedidos y envíos.",
+    q: "¿Qué diferencia hay entre Tienda Física y Tienda Digital?",
+    a: "Tienda Física muestra tu catálogo online y deriva los pedidos a tu WhatsApp y local. Tienda Digital incluye carrito, pagos con Webpay, Mercado Pago o Flow y gestión de envíos.",
   },
   {
     q: "¿Puedo partir con el Básico?",
@@ -70,24 +70,44 @@ const FAQS = [
   },
 ];
 
-const REAL_PROJECTS = [
+const REAL_PROJECTS: {
+  name: string;
+  category: string;
+  description: string;
+  url: string;
+  domain: string;
+  logo: string;
+  logoBg: string;
+  wordmark?: { text: string; serif?: boolean };
+}[] = [
   {
-    name: "K18 Hair Argentina",
-    category: "Retail · Tienda online",
-    description: "Optimización de rendimiento en producción: peso de portada reducido de 32 MB a 1,8 MB.",
-    url: "https://k18hair.com.ar",
-    domain: "k18hair.com.ar",
-    logo: "/assets/proyectos/k18.webp",
-    logoBg: "oklch(96% 0.008 85)",
+    name: "ArriendaTuDepaYa",
+    category: "Inmobiliaria · Renta y gestión",
+    description: "Plataforma digital de arriendo y administración de departamentos en Chile con flujo ágil para dueños y arrendatarios.",
+    url: "https://arriendatudepaya.cl",
+    domain: "arriendatudepaya.cl",
+    logo: "/assets/proyectos/arriendatudepaya-icon.webp",
+    logoBg: "#F8F5F0",
+    wordmark: { text: "ArriendaTuDepaYa", serif: true },
   },
   {
-    name: "Nutricionista Integral",
-    category: "Salud · Agenda y prepago",
-    description: "Sitio en producción con reserva de horas, prepago conectado a Encuadrado y área privada de pacientes.",
-    url: "https://nutricionistaintegral.cl",
-    domain: "nutricionistaintegral.cl",
-    logo: "/assets/proyectos/nutricionista.png",
-    logoBg: "oklch(96% 0.008 85)",
+    name: "ArriendoMiAutoYa",
+    category: "Movilidad · Plataforma P2P",
+    description: "Plataforma chilena de arriendo de autos entre particulares con verificación de identidad, garantía y entrega con QR.",
+    url: "https://arriendomiautoya.cl",
+    domain: "arriendomiautoya.cl",
+    logo: "/assets/proyectos/arriendomiautoya-icon.webp",
+    logoBg: "#FFFFFF",
+    wordmark: { text: "ArriendoMiAutoYa", serif: false },
+  },
+  {
+    name: "Kinetic",
+    category: "Salud · Mantención web",
+    description: "Sitio clínico en producción en Concepción con optimización de velocidad y mantención continua.",
+    url: "https://kinetic.cl",
+    domain: "kinetic.cl",
+    logo: "/assets/proyectos/kinetic.png",
+    logoBg: "oklch(12% 0.007 75)",
   },
   {
     name: "Green Graphic",
@@ -99,13 +119,22 @@ const REAL_PROJECTS = [
     logoBg: "oklch(12% 0.007 75)",
   },
   {
-    name: "Kinetic",
-    category: "Salud · Mantención web",
-    description: "Sitio clínico en producción en Concepción con optimización de velocidad y mantención continua.",
-    url: "https://kinetic.cl",
-    domain: "kinetic.cl",
-    logo: "/assets/proyectos/kinetic.png",
-    logoBg: "oklch(12% 0.007 75)",
+    name: "Nutricionista Integral",
+    category: "Salud · Agenda y prepago",
+    description: "Sitio en producción con reserva de horas, prepago conectado a Encuadrado y área privada de pacientes.",
+    url: "https://nutricionistaintegral.cl",
+    domain: "nutricionistaintegral.cl",
+    logo: "/assets/proyectos/nutricionista.png",
+    logoBg: "oklch(96% 0.008 85)",
+  },
+  {
+    name: "K18 Hair Argentina",
+    category: "Retail · Tienda online",
+    description: "Optimización de rendimiento en producción: peso de portada reducido de 32 MB a 1,8 MB.",
+    url: "https://k18hair.com.ar",
+    domain: "k18hair.com.ar",
+    logo: "/assets/proyectos/k18.webp",
+    logoBg: "oklch(96% 0.008 85)",
   },
 ];
 
@@ -128,7 +157,47 @@ export default function LandingClient() {
   const [activeRef, setActiveRef] = useState("");
   const [waToast, setWaToast] = useState<{ kit: string; priceTxt: string; message: string; href: string } | null>(null);
   const [sendingKit, setSendingKit] = useState<string | null>(null);
+  const [portfolioIndex, setPortfolioIndex] = useState(0);
+  const [portfolioPaused, setPortfolioPaused] = useState(false);
+  const portfolioTrackRef = useRef<HTMLDivElement | null>(null);
   useScrollMotion();
+
+  const scrollToProject = (nextIndex: number) => {
+    const track = portfolioTrackRef.current;
+    if (!track) return;
+    const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+    let wrapped = (nextIndex + REAL_PROJECTS.length) % REAL_PROJECTS.length;
+    const card = track.children[wrapped] as HTMLElement | undefined;
+    if (!card) return;
+    if (nextIndex > portfolioIndex && track.scrollLeft >= maxScroll - 8) {
+      wrapped = 0;
+    }
+    setPortfolioIndex(wrapped);
+    const targetCard = track.children[wrapped] as HTMLElement | undefined;
+    if (targetCard) {
+      track.scrollTo({ left: Math.min(targetCard.offsetLeft, maxScroll), behavior: "smooth" });
+    }
+  };
+
+  useEffect(() => {
+    if (portfolioPaused) return;
+    if (typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = window.setInterval(() => {
+      const track = portfolioTrackRef.current;
+      if (!track) return;
+      const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+      setPortfolioIndex((prev) => {
+        const atEnd = track.scrollLeft >= maxScroll - 8;
+        const next = atEnd ? 0 : (prev + 1) % REAL_PROJECTS.length;
+        const card = track.children[next] as HTMLElement | undefined;
+        if (card) {
+          track.scrollTo({ left: Math.min(card.offsetLeft, maxScroll), behavior: "smooth" });
+        }
+        return next;
+      });
+    }, 3500);
+    return () => window.clearInterval(timer);
+  }, [portfolioPaused]);
 
   useEffect(() => {
     const paramRef = cleanRef(searchParams.get("ref"));
@@ -305,11 +374,11 @@ export default function LandingClient() {
                 <span className="line"><span className="line-inner line-3">digital.</span></span>
               </h1>
               <p data-reveal className="pt-6 text-base sm:text-lg leading-relaxed max-w-md" style={{ color: "var(--color-ink-2)", "--d": "200ms" } as React.CSSProperties}>
-                Web, redes, Google Maps y WhatsApp conectados para que tu marca se vea profesional y te escriban más clientes.
+                Sitio web, redes sociales, Google Maps y WhatsApp integrados en un solo sistema para que te encuentren y te contacten más clientes.
               </p>
               <div data-reveal className="pt-9 flex flex-wrap items-center gap-5" style={{ "--d": "300ms" } as React.CSSProperties}>
                 <a href="#kits" data-magnetic className="btn-gold group inline-flex items-center justify-center gap-2 min-h-[52px] px-7 rounded-full text-[15px] font-medium no-underline">
-                  Ver los 4 Kits
+                  Ver Kits y Planes
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <path d="M5 12h14" />
                     <path d="m12 5 7 7-7 7" />
@@ -492,8 +561,8 @@ export default function LandingClient() {
               Pago único en pesos chilenos, sin mensualidades obligatorias. Todo queda a tu nombre.
             </p>
           </div>
-          <div className="max-w-[1320px] mx-auto px-4 sm:px-8 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-[0.94fr_1.18fr_0.98fr_0.9fr] gap-5 items-stretch xl:items-end">
-            {KITS.map((kit, idx) => {
+          <div className="max-w-[1320px] mx-auto px-4 sm:px-8 grid grid-cols-1 md:grid-cols-3 xl:grid-cols-[0.95fr_1.15fr_1fr] gap-5 items-stretch xl:items-end">
+            {KITS.slice(0, 3).map((kit, idx) => {
               if (kit.featured) {
                 return (
                   <div key={kit.name} data-reveal style={{ "--d": `${idx * 100}ms` } as React.CSSProperties} className="h-full">
@@ -515,7 +584,7 @@ export default function LandingClient() {
                         <p className="text-[12px] xl:text-[13px] opacity-80">{kit.tagline}</p>
                       </div>
                     </div>
-                    <p className="relative z-[3] text-4xl xl:text-[42px] font-medium tabular-nums">{formatCLP(kit.price)}</p>
+                    <p className="relative z-[3] text-4xl xl:text-[42px] font-medium tabular-nums">{formatCLP(kit.price)}{kit.priceSuffix ?? ""}</p>
                     <button
                       type="button"
                       disabled={sendingKit === kit.name}
@@ -557,7 +626,7 @@ export default function LandingClient() {
                       <p className="text-[12px]" style={{ color: "var(--color-muted)" }}>{kit.tagline}</p>
                     </div>
                   </div>
-                  <p className="text-3xl xl:text-[32px] font-normal tabular-nums" style={{ color: "var(--color-ink)" }}>{formatCLP(kit.price)}</p>
+                  <p className="text-3xl xl:text-[32px] font-normal tabular-nums" style={{ color: "var(--color-ink)" }}>{formatCLP(kit.price)}{kit.priceSuffix ?? ""}</p>
                   <button
                     type="button"
                     disabled={sendingKit === kit.name}
@@ -581,6 +650,155 @@ export default function LandingClient() {
           </div>
         </section>
 
+        {/* Tiendas: Física vs Digital (sección crema con contraste editorial) */}
+        <section id="tiendas" className="band-cream w-full py-[var(--section-gap)]">
+          <div className="max-w-[1320px] mx-auto px-4 sm:px-8">
+            <div data-reveal className="pb-14 flex flex-col md:flex-row md:items-end justify-between gap-6">
+              <div className="flex flex-col items-start gap-5">
+                <p className="eyebrow">Comercio</p>
+                <h2 className="text-[44px] leading-[1] sm:text-6xl lg:text-[64px]" style={{ color: "var(--color-ink)" }}>
+                  <span className="line"><span className="line-inner">Tu tienda,</span></span><span className="line"><span className="line-inner line-2">física o digital</span></span>
+                </h2>
+              </div>
+              <p className="text-[15px] leading-relaxed md:max-w-xs" style={{ color: "var(--color-ink-2)" }}>
+                Elige según cómo vendes hoy: catálogo para atraer clientes al local o e-commerce completo con pagos online.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+              {KITS.slice(3).map((kit, idx) => {
+                const isDigital = kit.name === "Tienda Digital";
+                return (
+                  <div key={kit.name} data-reveal style={{ "--d": `${idx * 120}ms` } as React.CSSProperties} className="h-full">
+                    <Tilt3D
+                      className={`spot kit-card rim ${isDigital ? "rim-gold" : "surface"} h-full p-7 sm:p-9 flex flex-col justify-between gap-7`}
+                      style={{
+                        borderRadius: "var(--radius-card)",
+                        ...(isDigital
+                          ? {
+                              background: "linear-gradient(165deg, oklch(14% 0.010 75), oklch(8.5% 0.006 75))",
+                              color: "oklch(95% 0.010 85)",
+                              boxShadow: "0 28px 70px -24px oklch(5% 0.005 75 / 0.55)",
+                            }
+                          : {}),
+                      }}
+                    >
+                      <div className="flex flex-col gap-6">
+                        <div className="flex items-start justify-between gap-4">
+                          <div className="flex items-center gap-3.5">
+                            <span
+                              className="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 rim"
+                              style={{
+                                background: isDigital ? "oklch(20% 0.025 80 / 0.55)" : "var(--color-paper-3)",
+                                color: isDigital ? "var(--gold)" : "var(--color-accent)",
+                              }}
+                            >
+                              {isDigital ? (
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                                  <circle cx="8" cy="21" r="1" /><circle cx="19" cy="21" r="1" /><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" />
+                                </svg>
+                              ) : (
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                                  <path d="M3 9l2-4h14l2 4" /><path d="M3 9v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9" /><path d="M9 21v-6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v6" />
+                                </svg>
+                              )}
+                            </span>
+                            <div>
+                              <h3
+                                className="font-[family-name:var(--font-serif-display)] text-[28px] sm:text-[32px] leading-[1.05]"
+                                style={{ color: isDigital ? "oklch(96% 0.010 85)" : "var(--color-ink)" }}
+                              >
+                                {kit.name}
+                              </h3>
+                              <p
+                                className="text-[13px] mt-1"
+                                style={{ color: isDigital ? "oklch(75% 0.014 80)" : "var(--color-muted)" }}
+                              >
+                                {kit.tagline}
+                              </p>
+                            </div>
+                          </div>
+                          <span
+                            className="px-3 py-1 rounded-full text-[11px] font-medium uppercase tracking-wider shrink-0"
+                            style={
+                              isDigital
+                                ? {
+                                    background: "oklch(80% 0.140 82 / 0.16)",
+                                    color: "var(--gold-hi)",
+                                    border: "1px solid oklch(80% 0.140 82 / 0.35)",
+                                  }
+                                : {
+                                    background: "var(--color-paper-3)",
+                                    color: "var(--color-ink-2)",
+                                    border: "1px solid var(--color-rule)",
+                                  }
+                            }
+                          >
+                            {isDigital ? "E-commerce" : "Catálogo local"}
+                          </span>
+                        </div>
+
+                        <div className="flex items-baseline gap-2">
+                          <p
+                            className="text-4xl sm:text-[44px] font-normal tabular-nums leading-none"
+                            style={{ color: isDigital ? "var(--gold-hi)" : "var(--color-ink)" }}
+                          >
+                            {formatCLP(kit.price)}{kit.priceSuffix ?? ""}
+                          </p>
+                          <span
+                            className="text-[13px]"
+                            style={{ color: isDigital ? "oklch(68% 0.014 80)" : "var(--color-muted)" }}
+                          >
+                            pago único
+                          </span>
+                        </div>
+
+                        <ul
+                          className="pt-5 border-t grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-3 text-[14px]"
+                          style={{
+                            borderColor: isDigital ? "oklch(95% 0.010 85 / 0.12)" : "var(--color-rule)",
+                            color: isDigital ? "oklch(84% 0.012 85)" : "var(--color-ink-2)",
+                          }}
+                        >
+                          {kit.features.map((f) => (
+                            <li key={f} className="flex items-start gap-2.5">
+                              <span style={{ color: isDigital ? "var(--gold)" : "var(--color-accent)" }} className="shrink-0 mt-0.5">
+                                <CheckIcon />
+                              </span>
+                              <span>{f}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      <button
+                        type="button"
+                        disabled={sendingKit === kit.name}
+                        onClick={() => handleSelectKit(kit.name, kit.price)}
+                        className="min-h-[48px] rounded-full text-sm font-medium flex items-center justify-center transition-transform hover:-translate-y-px cursor-pointer"
+                        style={
+                          isDigital
+                            ? {
+                                background: "linear-gradient(135deg, var(--gold-hi), var(--gold))",
+                                color: "oklch(14% 0.012 70)",
+                                boxShadow: "0 12px 32px -12px oklch(80% 0.140 82 / 0.45)",
+                              }
+                            : {
+                                background: "var(--color-ink)",
+                                color: "var(--color-paper)",
+                              }
+                        }
+                      >
+                        {sendingKit === kit.name ? "Abriendo..." : `Elegir ${kit.name}`}
+                      </button>
+                    </Tilt3D>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
         {/* Proyectos reales en producción */}
         {SHOW_PORTFOLIO && (
           <section id="portafolio" className="w-full pb-[var(--section-gap)] pt-8 border-t" style={{ borderColor: "var(--color-rule)" }}>
@@ -592,33 +810,85 @@ export default function LandingClient() {
                     <span className="line"><span className="line-inner">Proyectos en</span></span><span className="line"><span className="line-inner line-2">producción</span></span>
                   </h2>
                 </div>
-                <p className="text-[15px] leading-relaxed md:max-w-xs" style={{ color: "var(--color-ink-2)" }}>
-                  Sitios y sistemas reales publicados y funcionando para marcas y negocios.
-                </p>
+                <div className="flex flex-col items-start md:items-end gap-4">
+                  <p className="text-[15px] leading-relaxed md:max-w-xs" style={{ color: "var(--color-ink-2)" }}>
+                    Sitios y sistemas reales publicados y funcionando para marcas y negocios.
+                  </p>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => scrollToProject(portfolioIndex - 1)}
+                      aria-label="Proyecto anterior"
+                      className="h-10 w-10 rounded-full rim surface flex items-center justify-center transition-opacity hover:opacity-80 cursor-pointer"
+                      style={{ color: "var(--color-ink)" }}
+                    >
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <path d="m15 18-6-6 6-6" />
+                      </svg>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => scrollToProject(portfolioIndex + 1)}
+                      aria-label="Siguiente proyecto"
+                      className="h-10 w-10 rounded-full rim surface flex items-center justify-center transition-opacity hover:opacity-80 cursor-pointer"
+                      style={{ color: "var(--color-ink)" }}
+                    >
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <path d="m9 18 6-6-6-6" />
+                      </svg>
+                    </button>
+                  </div>
+                </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                {REAL_PROJECTS.map((project, idx) => (
+              <div
+                ref={portfolioTrackRef}
+                data-reveal
+                onMouseEnter={() => setPortfolioPaused(true)}
+                onMouseLeave={() => setPortfolioPaused(false)}
+                onFocus={() => setPortfolioPaused(true)}
+                onBlur={() => setPortfolioPaused(false)}
+                className="relative flex gap-5 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+              >
+                {REAL_PROJECTS.map((project) => (
                   <a
                     key={project.name}
                     href={project.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    data-reveal="tilt"
-                    style={{ borderRadius: "var(--radius-card)", "--d": `${idx * 90}ms` } as React.CSSProperties}
-                    className="spot shot rim surface p-6 flex flex-col justify-between gap-5 no-underline group"
+                    style={{ borderRadius: "var(--radius-card)" } as React.CSSProperties}
+                    className="spot shot rim surface p-6 flex flex-col justify-between gap-5 no-underline group w-[82%] sm:w-[46%] lg:w-[31%] shrink-0 snap-start"
                   >
                     <div className="flex flex-col gap-4">
                       <div
                         className="h-24 w-full rounded-2xl rim flex items-center justify-center p-4 overflow-hidden"
                         style={{ background: project.logoBg }}
                       >
-                        <img
-                          src={project.logo}
-                          alt={`Logo de ${project.name}`}
-                          loading="lazy"
-                          className="max-h-14 w-auto max-w-[180px] object-contain"
-                        />
+                        {project.wordmark ? (
+                          <div className="flex items-center justify-center gap-3 max-w-full">
+                            <img
+                              src={project.logo}
+                              alt={`Logo de ${project.name}`}
+                              loading="lazy"
+                              className="h-11 w-11 rounded-xl object-cover shrink-0 shadow-sm"
+                            />
+                            <span
+                              className={project.wordmark.serif
+                                ? "font-[family-name:var(--font-serif-display)] font-bold text-[19px] sm:text-[21px] tracking-tight truncate"
+                                : "font-bold text-[18px] sm:text-[19px] tracking-tight truncate"}
+                              style={{ color: "#14191f" }}
+                            >
+                              {project.wordmark.text}
+                            </span>
+                          </div>
+                        ) : (
+                          <img
+                            src={project.logo}
+                            alt={`Logo de ${project.name}`}
+                            loading="lazy"
+                            className="max-h-14 w-auto max-w-[180px] object-contain"
+                          />
+                        )}
                       </div>
                       <div className="flex flex-col gap-1.5">
                         <span className="text-[12px] font-medium" style={{ color: "var(--color-accent)" }}>
