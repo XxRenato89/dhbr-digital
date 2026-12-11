@@ -5,6 +5,10 @@ import { cleanRef } from "@/lib/site-config";
 
 const VALID_STATUSES = new Set<LeadStatus>(["pendiente", "aprobada", "descartada"]);
 
+export function generateStaticParams() {
+  return [];
+}
+
 export async function PATCH(
   req: Request,
   context: { params: Promise<{ id: string }> }

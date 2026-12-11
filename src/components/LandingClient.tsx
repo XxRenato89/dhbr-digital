@@ -289,6 +289,7 @@ export default function LandingClient() {
             <a href="#proceso" className="no-underline transition-opacity hover:opacity-100 opacity-80" style={{ color: "var(--color-ink-2)" }}>Proceso</a>
             <a href="#kits" className="no-underline transition-opacity hover:opacity-100 opacity-80" style={{ color: "var(--color-ink-2)" }}>Kits</a>
             {SHOW_PORTFOLIO && <a href="#portafolio" className="no-underline transition-opacity hover:opacity-100 opacity-80" style={{ color: "var(--color-ink-2)" }}>Proyectos</a>}
+            <a href="/equipo" className="no-underline transition-opacity hover:opacity-100 opacity-80" style={{ color: "var(--color-ink-2)" }}>Equipo</a>
             <a href="#preguntas" className="no-underline transition-opacity hover:opacity-100 opacity-80" style={{ color: "var(--color-ink-2)" }}>Preguntas</a>
           </nav>
           <div className="flex items-center gap-2">
@@ -329,6 +330,7 @@ export default function LandingClient() {
               ["#proceso", "Proceso"],
               ["#kits", "Kits de Presencia"],
               ...(SHOW_PORTFOLIO ? [["#portafolio", "Proyectos"]] : []),
+              ["/equipo", "Equipo"],
               ["#preguntas", "Preguntas"],
             ].map(([href, label]) => (
               <a
