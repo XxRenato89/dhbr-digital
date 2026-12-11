@@ -11,6 +11,7 @@ export interface TeamMember {
   bio: string;
   initials: string;
   avatar: string;
+  objectPosition: string;
   featured?: boolean;
 }
 
@@ -18,9 +19,10 @@ const CEO: TeamMember = {
   id: "darwin",
   role: "CEO de DHBR Digital",
   name: "Darwin Arias",
-  bio: "Veinticinco años de experiencia en rent a car y empresas",
+  bio: "34 años de trayectoria en rent a car y gestión empresarial",
   initials: "DA",
   avatar: "/assets/equipo/darwin-arias.jpg",
+  objectPosition: "50% 22%",
   featured: true,
 };
 
@@ -31,6 +33,7 @@ const DIRECTOR: TeamMember = {
   bio: "Profesional en marketing digital",
   initials: "HA",
   avatar: "/assets/equipo/hans-arias.jpg",
+  objectPosition: "50% 30%",
 };
 
 const IT_LEADS: TeamMember[] = [
@@ -41,6 +44,7 @@ const IT_LEADS: TeamMember[] = [
     bio: "Profesional de informática",
     initials: "BF",
     avatar: "/assets/equipo/benjamin-figueroa.jpg",
+    objectPosition: "50% 25%",
   },
   {
     id: "renato",
@@ -49,6 +53,7 @@ const IT_LEADS: TeamMember[] = [
     bio: "Profesional de informática",
     initials: "RB",
     avatar: "/assets/equipo/renato.jpg",
+    objectPosition: "50% 28%",
   },
 ];
 
@@ -73,7 +78,7 @@ function MemberAvatar({ member }: { member: TeamMember }) {
 
   return (
     <div
-      className="relative w-22 h-22 sm:w-24 sm:h-24 rounded-full p-[2px] shrink-0"
+      className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-full p-[2px] shrink-0"
       style={{
         background:
           "linear-gradient(145deg, var(--gold-hi), var(--gold) 50%, var(--gold-deep))",
@@ -91,6 +96,7 @@ function MemberAvatar({ member }: { member: TeamMember }) {
             alt={member.name}
             onError={() => setImgFailed(true)}
             className="w-full h-full object-cover"
+            style={{ objectPosition: member.objectPosition }}
           />
         ) : (
           <span
@@ -111,7 +117,7 @@ function MemberAvatar({ member }: { member: TeamMember }) {
 function MemberCard({ member }: { member: TeamMember }) {
   return (
     <article
-      className={`relative w-full max-w-[360px] rounded-[22px] p-6 sm:p-7 flex flex-col items-center text-center gap-4 rim ${
+      className={`relative w-full max-w-[420px] sm:max-w-[360px] rounded-[20px] sm:rounded-[22px] p-4 sm:p-7 flex flex-row sm:flex-col items-center text-left sm:text-center gap-4 rim ${
         member.featured ? "rim-gold" : ""
       }`}
       style={{
@@ -125,9 +131,9 @@ function MemberCard({ member }: { member: TeamMember }) {
     >
       <MemberAvatar member={member} />
 
-      <div className="flex flex-col items-center gap-1.5">
+      <div className="flex flex-col items-start sm:items-center gap-1 sm:gap-1.5 min-w-0">
         <span
-          className="text-[11px] uppercase tracking-[0.18em] font-medium"
+          className="text-[10px] sm:text-[11px] uppercase tracking-[0.16em] sm:tracking-[0.18em] font-medium"
           style={{
             fontFamily: "var(--font-outlier)",
             color: "var(--color-accent)",
@@ -136,7 +142,7 @@ function MemberCard({ member }: { member: TeamMember }) {
           {member.role}
         </span>
         <h2
-          className="text-2xl sm:text-[28px] leading-[1.12]"
+          className="text-xl sm:text-[28px] leading-[1.12]"
           style={{
             fontFamily: "var(--font-serif-display)",
             color: "var(--color-ink)",
@@ -145,7 +151,7 @@ function MemberCard({ member }: { member: TeamMember }) {
           {member.name}
         </h2>
         <p
-          className="text-sm leading-relaxed max-w-[26ch]"
+          className="text-xs sm:text-sm leading-relaxed sm:max-w-[26ch]"
           style={{ color: "var(--color-ink-2)" }}
         >
           {member.bio}
@@ -187,11 +193,22 @@ function VerticalConnector({ height = 44 }: { height?: number }) {
 
 export default function EquipoClient() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
     <div className="min-h-dvh flex flex-col" style={{ background: "var(--color-paper)", color: "var(--color-ink)" }}>
       {/* Barra en cápsula flotante */}
-      <header className="sticky top-0 z-40 w-full px-3 sm:px-6 pt-3 sm:pt-4">
+      <header
+        data-scrolled-target
+        className={`sticky top-0 z-40 w-full px-3 sm:px-6 pt-3 sm:pt-4 ${scrolled ? "is-scrolled" : ""}`}
+      >
         <div className="topbar max-w-[1320px] mx-auto rounded-2xl h-16 sm:h-[72px] px-3 sm:px-5 flex items-center justify-between gap-3">
           <Link href="/" className="flex items-center gap-2.5 no-underline shrink-0 min-h-[44px]" aria-label="DHBR Digital, inicio">
             <img src="/assets/dhbr-isotipo.png" alt="" width={533} height={311} className="w-auto" style={{ height: 30 }} />
@@ -266,15 +283,15 @@ export default function EquipoClient() {
 
       <main className="flex-1">
         {/* Encabezado */}
-        <section className="relative pt-14 sm:pt-20 pb-10 sm:pb-14 px-4 sm:px-8">
-          <div className="max-w-[1120px] mx-auto flex flex-col items-center text-center gap-4">
+        <section className="relative pt-8 sm:pt-20 pb-8 sm:pb-14 px-4 sm:px-8">
+          <div className="max-w-[1120px] mx-auto flex flex-col items-center text-center gap-3 sm:gap-4">
             <span
               className="text-xs uppercase tracking-[0.22em]"
               style={{ fontFamily: "var(--font-outlier)", color: "var(--color-accent)" }}
             >
               Organigrama
             </span>
-            <h1 className="text-[42px] sm:text-6xl leading-[1.02]" style={{ color: "var(--color-ink)" }}>
+            <h1 className="text-[36px] sm:text-6xl leading-[1.02]" style={{ color: "var(--color-ink)" }}>
               Nuestro{" "}
               <em
                 className="italic font-normal"
@@ -283,20 +300,25 @@ export default function EquipoClient() {
                 equipo
               </em>
             </h1>
-            <p className="text-base sm:text-lg max-w-xl leading-relaxed" style={{ color: "var(--color-ink-2)" }}>
+            <p className="text-sm sm:text-lg max-w-xl leading-relaxed" style={{ color: "var(--color-ink-2)" }}>
               Las personas detrás de DHBR Digital: dirección estratégica, marketing digital y desarrollo tecnológico para tu negocio.
             </p>
           </div>
         </section>
 
         {/* Organigrama jerárquico */}
-        <section className="relative pb-24 sm:pb-32 px-4 sm:px-8" aria-label="Organigrama de DHBR Digital">
+        <section className="relative pb-20 sm:pb-32 px-4 sm:px-8" aria-label="Organigrama de DHBR Digital">
           <div className="max-w-[960px] mx-auto flex flex-col items-center">
             {/* Nivel 1: CEO */}
             <MemberCard member={CEO} />
 
             {/* Conector CEO -> Director General */}
-            <VerticalConnector height={40} />
+            <div className="hidden sm:block">
+              <VerticalConnector height={40} />
+            </div>
+            <div className="sm:hidden">
+              <VerticalConnector height={24} />
+            </div>
 
             {/* Nivel 2: Director General */}
             <MemberCard member={DIRECTOR} />
@@ -335,11 +357,11 @@ export default function EquipoClient() {
 
             {/* Conector móvil */}
             <div className="md:hidden">
-              <VerticalConnector height={32} />
+              <VerticalConnector height={24} />
             </div>
 
             {/* Nivel 3: Jefes de Informática */}
-            <div className="w-full grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10 justify-items-center">
+            <div className="w-full grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-6 md:gap-10 justify-items-center">
               {IT_LEADS.map((lead) => (
                 <MemberCard key={lead.id} member={lead} />
               ))}
