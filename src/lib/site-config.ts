@@ -109,9 +109,9 @@ export function cleanRef(val: string | null | undefined): string {
     .slice(0, 20);
 }
 
-const WA_PHONE = (process.env.NEXT_PUBLIC_WA_PHONE || "56947307960").replace(/\D/g, "");
+const WA_PHONE = "56947307960";
 
-/** "56962519933" -> "+56 9 6251 9933": el número mostrado sale del mismo que usa el enlace. */
+/** "56947307960" -> "+56 9 4730 7960": el número mostrado sale del mismo que usa el enlace. */
 export function formatChileanMobile(digits: string): string {
   const m = digits.match(/^56(9)(\d{4})(\d{4})$/);
   return m ? `+56 ${m[1]} ${m[2]} ${m[3]}` : `+${digits}`;
@@ -120,15 +120,15 @@ export function formatChileanMobile(digits: string): string {
 export const SITE_CONTACT = {
   waPhone: WA_PHONE,
   waDisplay: formatChileanMobile(WA_PHONE),
-  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "dhbrdigital@gmail.com",
-  linktree: process.env.NEXT_PUBLIC_LINKTREE_URL || "https://linktr.ee/DHBRDIGITAL",
-  instagram: process.env.NEXT_PUBLIC_IG_URL || "",
-  facebook: process.env.NEXT_PUBLIC_FB_URL || "",
-  tiktok: process.env.NEXT_PUBLIC_TIKTOK_URL || "",
+  email: "dhbrdigital@gmail.com",
+  linktree: "https://linktr.ee/DHBRDIGITAL",
+  instagram: "",
+  facebook: "",
+  tiktok: "",
 };
 
-// Dominio público (NEXT_PUBLIC_SITE_URL en Vercel). Sin él, los enlaces de Open Graph usan localhost.
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, "");
+// Dominio público estático para Open Graph, sitemap y robots.
+export const SITE_URL = "https://dhbr.cl";
 
 // Sección "Proyectos": activa con proyectos reales en producción de DHBR.
 export const SHOW_PORTFOLIO = true;

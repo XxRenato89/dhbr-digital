@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   title: "Equipo — DHBR Digital",
   description:
     "Conoce al equipo detrás de DHBR Digital: dirección estratégica, marketing digital y desarrollo tecnológico.",
-  alternates: { canonical: "/equipo" },
+  alternates: { canonical: "/equipo/" },
 };
 
 export default function EquipoPage() {
