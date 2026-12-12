@@ -24,11 +24,11 @@ const geistMono = Geist_Mono({
 });
 
 const DESCRIPTION =
-  "Kits de Presencia Digital de DHBR Digital: web profesional, redes, Google Maps y WhatsApp Business en pago único.";
+  "Servicios de Presencia Digital de DHBR Digital: web profesional, redes, Google Maps y WhatsApp Business en pago único.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "DHBR Digital: Kits de Presencia Digital",
+  title: "DHBR Digital: Servicios de Presencia Digital",
   description: DESCRIPTION,
   alternates: { canonical: "/" },
   icons: {
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary",
-    title: "DHBR Digital: Kits de Presencia Digital",
+    title: "DHBR Digital: Servicios de Presencia Digital",
     description: DESCRIPTION,
     images: ["/assets/dhbr-logo.png"],
   },

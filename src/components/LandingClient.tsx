@@ -54,7 +54,7 @@ const PROCESS = [
 const FAQS = [
   {
     q: "¿El pago es único?",
-    a: "Sí. Pagas una vez por la implementación de tu Kit, sin mensualidades obligatorias.",
+    a: "Sí. Pagas una vez por la implementación de tu servicio, sin mensualidades obligatorias.",
   },
   {
     q: "¿Las cuentas quedan a mi nombre?",
@@ -287,7 +287,7 @@ export default function LandingClient() {
             <a href="#beneficios" className="no-underline transition-opacity hover:opacity-100 opacity-80" style={{ color: "var(--color-ink-2)" }}>Beneficios</a>
             <a href="#rubros" className="no-underline transition-opacity hover:opacity-100 opacity-80" style={{ color: "var(--color-ink-2)" }}>Rubros</a>
             <a href="#proceso" className="no-underline transition-opacity hover:opacity-100 opacity-80" style={{ color: "var(--color-ink-2)" }}>Proceso</a>
-            <a href="#kits" className="no-underline transition-opacity hover:opacity-100 opacity-80" style={{ color: "var(--color-ink-2)" }}>Kits</a>
+            <a href="#servicios" className="no-underline transition-opacity hover:opacity-100 opacity-80" style={{ color: "var(--color-ink-2)" }}>Servicios</a>
             {SHOW_PORTFOLIO && <a href="#portafolio" className="no-underline transition-opacity hover:opacity-100 opacity-80" style={{ color: "var(--color-ink-2)" }}>Proyectos</a>}
             <a href="/equipo" className="no-underline transition-opacity hover:opacity-100 opacity-80" style={{ color: "var(--color-ink-2)" }}>Equipo</a>
             <a href="#preguntas" className="no-underline transition-opacity hover:opacity-100 opacity-80" style={{ color: "var(--color-ink-2)" }}>Preguntas</a>
@@ -328,7 +328,7 @@ export default function LandingClient() {
               ["#beneficios", "Beneficios"],
               ["#rubros", "Rubros"],
               ["#proceso", "Proceso"],
-              ["#kits", "Kits de Presencia"],
+              ["#servicios", "Servicios de Presencia"],
               ...(SHOW_PORTFOLIO ? [["#portafolio", "Proyectos"]] : []),
               ["/equipo", "Equipo"],
               ["#preguntas", "Preguntas"],
@@ -365,7 +365,7 @@ export default function LandingClient() {
 
           <div className="relative z-10 max-w-[1320px] mx-auto px-4 sm:px-8 grid grid-cols-1 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] gap-14 lg:gap-10 items-center">
             <div className="flex flex-col items-start">
-              <p data-reveal="fade" className="eyebrow">Kits de Presencia Digital para negocios en Chile</p>
+              <p data-reveal="fade" className="eyebrow">Servicios de Presencia Digital para negocios en Chile</p>
               <h1
                 data-reveal
                 className="pt-5 text-[54px] leading-[0.96] sm:text-7xl lg:text-[88px] lg:leading-[0.93]"
@@ -379,8 +379,8 @@ export default function LandingClient() {
                 Sitio web, redes sociales, Google Maps y WhatsApp integrados en un solo sistema para que te encuentren y te contacten más clientes.
               </p>
               <div data-reveal className="pt-9 flex flex-wrap items-center gap-5" style={{ "--d": "300ms" } as React.CSSProperties}>
-                <a href="#kits" data-magnetic className="btn-gold group inline-flex items-center justify-center gap-2 min-h-[52px] px-7 rounded-full text-[15px] font-medium no-underline">
-                  Ver Kits y Planes
+                <a href="#servicios" data-magnetic className="btn-gold group inline-flex items-center justify-center gap-2 min-h-[52px] px-7 rounded-full text-[15px] font-medium no-underline">
+                  Ver Servicios y Planes
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <path d="M5 12h14" />
                     <path d="m12 5 7 7-7 7" />
@@ -452,10 +452,10 @@ export default function LandingClient() {
                 <span className="line"><span className="line-inner">Hecho para</span></span><span className="line"><span className="line-inner line-2">tu negocio</span></span>
               </h2>
               <p className="text-[15px] leading-relaxed" style={{ color: "var(--color-ink-2)" }}>
-                Cafeterías, barberías, tiendas, ferreterías y más: armamos tu Kit según cómo te buscan tus clientes.
+                Cafeterías, barberías, tiendas, ferreterías y más: armamos tu servicio según cómo te buscan tus clientes.
               </p>
-              <a href="#kits" className="btn-outline inline-flex items-center gap-2 min-h-[46px] px-5 rounded-full text-[14px] font-medium no-underline">
-                Ver los Kits
+              <a href="#servicios" className="btn-outline inline-flex items-center gap-2 min-h-[46px] px-5 rounded-full text-[14px] font-medium no-underline">
+                Ver los Servicios
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 17 17 7" /><path d="M7 7h10v10" /></svg>
               </a>
             </div>
@@ -498,8 +498,8 @@ export default function LandingClient() {
               <p className="text-[15px] leading-relaxed" style={{ color: "var(--color-ink-2)" }}>
                 Cada canal lleva a un mismo chat, para que ningún cliente se pierda.
               </p>
-              <a href="#kits" className="btn-outline inline-flex items-center gap-2 min-h-[46px] px-5 rounded-full text-[14px] font-medium no-underline">
-                Comparar Kits
+              <a href="#servicios" className="btn-outline inline-flex items-center gap-2 min-h-[46px] px-5 rounded-full text-[14px] font-medium no-underline">
+                Comparar Servicios
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
               </a>
             </div>
@@ -529,7 +529,7 @@ export default function LandingClient() {
             <div data-reveal className="lg:col-span-3 flex flex-col items-start gap-5">
               <p className="eyebrow">Proceso</p>
               <h2 className="text-[44px] leading-[1] sm:text-6xl lg:text-[60px]" style={{ color: "var(--color-ink)" }}>
-                <span className="line"><span className="line-inner">Así armamos</span></span><span className="line"><span className="line-inner line-2">tu Kit</span></span>
+                <span className="line"><span className="line-inner">Así armamos</span></span><span className="line"><span className="line-inner line-2">tu Servicio</span></span>
               </h2>
               <p className="text-[15px] leading-relaxed" style={{ color: "var(--color-ink-2)" }}>Revisas cada avance antes de la entrega.</p>
             </div>
@@ -551,12 +551,12 @@ export default function LandingClient() {
         </section>
 
         {/* Kits (sección oscura) */}
-        <section id="kits" className="w-full py-[var(--section-gap)]">
+        <section id="servicios" className="w-full py-[var(--section-gap)]">
           <div data-reveal className="max-w-[1320px] mx-auto px-4 sm:px-8 pb-14 flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div className="flex flex-col items-start gap-5">
               <p className="eyebrow">Precios</p>
               <h2 className="text-[44px] leading-[1] sm:text-6xl lg:text-[72px]" style={{ color: "var(--color-ink)" }}>
-                <span className="line"><span className="line-inner">Kits de Presencia</span></span><span className="line"><span className="line-inner line-2">Digital</span></span>
+                <span className="line"><span className="line-inner">Servicios de Presencia</span></span><span className="line"><span className="line-inner line-2">Digital</span></span>
               </h2>
             </div>
             <p className="text-[15px] leading-relaxed md:max-w-xs" style={{ color: "var(--color-ink-2)" }}>
@@ -582,7 +582,7 @@ export default function LandingClient() {
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M2 12h20" /><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" /></svg>
                       </span>
                       <div>
-                        <h3 className="text-lg xl:text-xl font-semibold leading-tight">{kit.name}</h3>
+                        <h3 className="text-lg xl:text-xl font-semibold leading-tight">{kit.name.replace(/^Kit\b/, "Servicio")}</h3>
                         <p className="text-[12px] xl:text-[13px] opacity-80">{kit.tagline}</p>
                       </div>
                     </div>
@@ -624,7 +624,7 @@ export default function LandingClient() {
                       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="m12 2 10 5-10 5L2 7l10-5z" /><path d="m2 17 10 5 10-5" /><path d="m2 12 10 5 10-5" /></svg>
                     </span>
                     <div>
-                      <h3 className="text-lg font-medium leading-tight" style={{ color: "var(--color-ink)" }}>{kit.name}</h3>
+                      <h3 className="text-lg font-medium leading-tight" style={{ color: "var(--color-ink)" }}>{kit.name.replace(/^Kit\b/, "Servicio")}</h3>
                       <p className="text-[12px]" style={{ color: "var(--color-muted)" }}>{kit.tagline}</p>
                     </div>
                   </div>
@@ -1022,7 +1022,7 @@ export default function LandingClient() {
             <div data-reveal="fade" className="lg:col-span-4 flex flex-col items-start lg:items-end gap-5 lg:text-right" style={{ "--d": "220ms" } as React.CSSProperties}>
               <img src="/assets/dhbr-logo.png" alt="DHBR Digital" width={705} height={508} className="w-auto" style={{ height: 110 }} />
               <p className="text-[15px] leading-relaxed max-w-xs" style={{ color: "var(--color-ink-2)" }}>
-                Kits de Presencia Digital para negocios en Chile: web, redes, Google Maps y WhatsApp en pago único.
+                Servicios de Presencia Digital para negocios en Chile: web, redes, Google Maps y WhatsApp en pago único.
               </p>
             </div>
           </div>
